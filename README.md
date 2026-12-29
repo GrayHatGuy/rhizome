@@ -122,7 +122,7 @@ You need one of these boards, with its Wi-Fi antenna attached if it has a connec
 
 | Board | Build | Hub camera and microSD card |
 |---|---|---|
-| Seeed XIAO ESP32S3, plain or Sense | `hub_xiao_s3` | Used if fitted, and so is a 0.96 inch SSD1306 OLED on D4 and D5 |
+| Seeed XIAO ESP32S3, plain or Sense | `hub_xiao_s3` | Used if fitted, and so is a [0.96 inch SSD1306 OLED](#oled-on-a-xiao): SDA to D4, SCL to D5, VCC to 3V3, GND to GND |
 | Other ESP32-S3 with at least 8 MB PSRAM and 8 MB flash (N8R8, N16R8, N16R16) | `hub_s3_8mb` | No camera. Card off, can be turned on |
 | LilyGO T-Display-S3 | `hub_tdisplay_s3` | No camera, no card. Status on its screen |
 
@@ -162,8 +162,35 @@ Then, either way:
 
 On a phone, use "Add to Home Screen" to open the dashboard like an app.
 
-To erase all settings, hold BOOT for 8 seconds while the hub is running.
+To clear all settings, hold BOOT for 8 seconds while the hub is running. Old passwords can stay behind in the chip, so before you
+give the board away, connect it by cable and let the installer erase everything.
 If the hub can't join Wi-Fi for a minute after starting, the setup network comes back.
+
+### OLED on a XIAO
+
+Optional. A 0.96 inch SSD1306 module with four I2C pins needs four wires and no setting. Unplug the board while you connect them.
+
+| OLED | XIAO | Where, seen from the front with USB at the top |
+|---|---|---|
+| GND | GND | Right side, 2nd from the top |
+| VCC | 3V3 | Right side, 3rd from the top |
+| SDA | D4 (GPIO5) | Left side, 5th from the top |
+| SCL | D5 (GPIO6) | Left side, 6th from the top |
+
+```
+            USB
+        +---------+
+     D0 |         | 5V
+     D1 |         | GND   -> OLED GND
+     D2 |         | 3V3   -> OLED VCC
+     D3 |         | D10
+SDA  D4 |         | D9
+SCL  D5 |         | D8
+     D6 |         | D7
+        +---------+
+```
+
+Go by the names printed on the module: some have GND and VCC the other way round. Use 3V3, not 5V.
 
 ## Minimum requirements
 
