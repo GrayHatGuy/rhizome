@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rhizome">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23000' d='M0 0h32v32H0z'/%3E%3Cpath fill='%235fd787' d='M7.37 5.82L4.98 8.45L1.2 11L2.45 6.62L4.21 3.53L8.6 0.8zM9.39 4.36L12.23 4.38L15.8 5.4L12.57 7.24L9.81 7.93L5.8 6.6zM8.3 8.8L12.5 8.8L12.05 9.8L12.05 12.8L12.5 13.8L8.3 13.8L8.75 12.8L8.75 9.8zM8.3 14.6L12.5 14.6L12.05 15.6L12.05 19.4L12.5 20.4L8.3 20.4L8.75 19.4L8.75 15.6zM22.33 5.74L20.15 8.38L16.6 11L17.53 6.68L19.05 3.62L23.2 0.8zM24.35 4.36L27.3 4.38L31 5.4L27.63 7.24L24.76 7.93L20.6 6.6zM23.3 8.8L27.5 8.8L27.05 9.8L27.05 12.8L27.5 13.8L23.3 13.8L23.75 12.8L23.75 9.8zM23.3 14.6L27.5 14.6L27.05 15.6L27.05 18.4L27.5 19.4L23.3 19.4L23.75 18.4L23.75 15.6zM23.6 20.4L27.2 20.4L26.9 22.2L25 24.9L21.8 24.9L21.8 21.6L23.2 21.6zM3.75 21.35L4.55 21.7L6.85 21.7L7.65 21.35L7.65 25.05L6.85 24.7L4.55 24.7L3.75 25.05zM8.35 21.35L9.15 21.7L13.45 21.7L14.25 21.35L14.25 25.05L13.45 24.7L9.15 24.7L8.35 25.05zM14.95 21.35L15.75 21.7L20.25 21.7L21.05 21.35L21.05 25.05L20.25 24.7L15.75 24.7L14.95 25.05zM3 25L0.6 23.6L3 21.5zM4.5 25.8L6.7 25.8L5.41 28.55L2.8 30.8L3.83 28.55zM10.3 25.8L12.5 25.8L11.84 28.99L10.4 31.6L10.26 28.99zM16.7 25.8L18.9 25.8L18.94 28.66L18.8 31L17.36 28.66zM22.7 25.6L24.9 25.6L25.85 28.57L27.4 31L24.27 28.57z'/%3E%3C/svg%3E">
+<title>Rhizome</title>
+<style>
+/* A terminal: black, hairline panels, one coloured strip on top that carries the link state. */
+:root{color-scheme:dark;--bg:#000;--ink:#cfdad3;--dim:#8a9b91;--line:#2b3a32;--field:#0c1210;--acc:#5fd787;--warn:#ffb35c;--bad:#ff7a70;
+ --w:clamp(680px,calc((100vh - 330px)*1.556 + 60px),1200px);
+ --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,Menlo,"DejaVu Sans Mono",monospace}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+[hidden],.camonly .hubonly{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--mono);padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:2;background:var(--dim);color:#000;padding:calc(6px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+header.ok{background:var(--acc)}header.err{background:var(--bad)}header.wait{background:var(--warn)}
+/* One column on every screen, as wide as the picture can be with its controls still in view. */
+.strip{max-width:calc(var(--w) - 32px);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+header h1{font-size:15px;margin:0;flex:1 1 0;min-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header h1::before{content:"rhizome:~/";font-weight:400}
+#logo{display:block;width:min(300px,76%);margin:22px auto 10px;fill:var(--acc)}
+nav{display:flex;gap:14px}
+header #title:has(+#eye:not([hidden])){flex:0 1 auto;min-width:0}
+header #eye{margin:0 auto 0 -8px;padding:0;width:44px;border:0;background:none;color:inherit;display:grid;place-items:center}#eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+header #eye:hover{background:none;color:inherit;opacity:.7}#eye[aria-pressed=false] #eyex{display:none}
+.mark{width:30px;height:30px;flex:none}
+header button{border-color:#000;min-height:40px;padding:5px 12px}
+header button:hover{background:#000;color:var(--ink)}
+header :focus-visible{outline-color:#000}
+main{max-width:var(--w);margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));display:grid;gap:12px}
+.stack,.grid,.top{display:grid;gap:12px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start}
+#dash .grid,#settings .grid{grid-template-columns:minmax(0,1fr);gap:0}
+#dash .grid>.card+.card,#settings .grid>.card+.card,#d-hist+#rawbox{border-top:0}
+#dash #d-hist[hidden]+#rawbox{border-top:1px solid var(--line);margin-top:0}#settings .grid>#d-set-camera[hidden]+.card{border-top:1px solid var(--line)}
+#d-hist+#rawbox,#d-set-plate{margin-top:-12px}#d-set-plate{border-top:0}
+.card{border:1px solid var(--line);padding:14px;min-width:0}
+h2{font-size:14px;margin:0 0 10px}
+h3{font-size:14px;font-weight:400;color:var(--dim);margin:12px 0 0}h3::before{content:"# "}
+.dim{color:var(--dim)}.bad{color:var(--bad)}
+/* rollups */
+details.card{padding:0}
+details>summary{display:flex;gap:10px;align-items:baseline;padding:10px 14px;cursor:pointer;list-style:none;min-height:42px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"[+]";color:var(--acc);flex:none}
+details[open]>summary::before{content:"[-]"}
+details>summary:hover{background:var(--line)}
+details[open]>summary{border-bottom:1px solid var(--line)}
+summary b{flex:none}
+summary .sum{flex:1;min-width:0;text-align:right;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+summary .sum.warn{color:var(--warn)}
+.in{padding:14px}.in>:first-child,.in>form>:first-child{margin-top:0}
+.net{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#bigimg{display:block;width:100%;max-height:70vh;object-fit:contain;background:#0c1210}
+#lan{text-align:center;padding:28px 22px;border:2px solid var(--bad)}#lan h2{font-size:26px;line-height:1.3;color:var(--bad)}#lan p{font-size:16px;margin:0 0 14px}#setup .legal,#lan .legal{font-size:13px;margin:18px 0 0;text-align:left}
+/* one frame: status and progress above the picture, lamp below it, never on it */
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 10px;background:#151b18}
+.hud.low{display:block}#prog{padding-top:0}#prog progress{margin-top:0;padding-top:0}
+.frame{position:relative}
+.view{position:relative;width:100%;aspect-ratio:1680/1080;background:#000;overflow:hidden}
+#camwait{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:20px;text-align:center;background:#000;pointer-events:none;z-index:1}#camwait[hidden]{display:none}#camwait.old{background:rgba(0,0,0,.45);text-shadow:0 0 4px #000,0 0 4px #000}
+.view .big{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#prev{background:#77817b}.view.more .big{cursor:pointer}.view .big{-webkit-touch-callout:none;user-select:none}
+.view .small{position:absolute;z-index:2;width:28%;min-width:104px;max-width:270px;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--acc);background:#000;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}
+#prev.small{background:#77817b}
+.small.drag{cursor:grabbing;opacity:.85}
+.small.tl{left:10px;top:10px}.small.tr{right:10px;top:10px}.small.bl{left:10px;bottom:10px}.small.br{right:10px;bottom:10px}
+#modes{padding:8px 0}#modes button{width:100%;justify-content:center;min-height:42px}
+#vmenu{position:fixed;z-index:95;min-width:220px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;padding:4px 0;background:var(--field,#0c1210);border:1px solid var(--acc);box-shadow:0 6px 24px #000}
+#vmenu>*{display:flex;gap:10px;width:100%;margin:0;min-height:36px;padding:6px 14px;border:0;background:none;color:var(--ink);text-align:left;text-decoration:none;align-items:center;justify-content:flex-start;font:inherit;font-weight:400}
+#vmenu>*:is(:hover,:focus){background:var(--acc);color:#000;outline:0;text-shadow:none}
+#vmenu hr{min-height:0;height:1px;padding:0;margin:4px 0;background:var(--line)}#vmenu hr:hover{background:var(--line)}
+#vmenu i{font-style:normal;white-space:pre;width:3ch;flex:none}
+@media(pointer:coarse){#vmenu>:not(hr){min-height:44px}}
+#vid .row{gap:6px;margin:0;padding-bottom:8px}#vid #camerr:empty{display:none}
+#dash .row button,#dash .row a.btn{flex:1;text-align:center}
+.hud .now{flex:1 1 120px;min-width:0}
+.hud .job{flex:0 0 100%;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hud .job:empty{display:none}
+.hud progress{height:12px;margin:2px 0 6px}
+#ready{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:44px}
+#ready b{font-size:18px;margin-right:auto}#ready #lasttxt{flex:0 0 100%}#ready #lasttxt:empty{display:none}
+#platebtn,#chkbtn{padding:5px 12px;background:#000}#platebtn:hover,#chkbtn:hover{background:var(--ink)}
+.lamp{width:18px;height:18px;border-radius:50%;border:2px solid var(--dim);flex:none}
+.go .lamp{background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px 2px var(--acc)}.go b{color:var(--acc)}
+.wait .lamp{background:var(--warn);border-color:var(--warn)}.wait b{color:var(--warn)}
+.halt .lamp{background:var(--bad);border-color:var(--bad)}.halt b{color:var(--bad)}
+#mat{text-align:right;margin-left:auto;min-width:0}#mat>span{display:block}
+/* roll-ups inside the frame, like the tiles: the video, and the controls below it */
+.fold{width:100%;min-height:42px;padding:8px 10px;border:solid var(--line);border-width:1px 0;background:#151b18;color:inherit;display:flex;gap:10px;align-items:baseline;text-align:left}
+.fold::before{content:"[+]";color:var(--acc)}.fold[aria-expanded=true]::before{content:"[-]"}
+.fold:hover{background:var(--line);color:inherit}.fold span{flex:1;text-align:right}#ctlsum{color:var(--warn)}
+#ctlin{padding:8px 10px 10px;background:#151b18}
+.btns{display:flex;gap:6px}.btns>*{flex:1 1 44px}
+.btns .set{color:var(--warn);border-color:var(--warn)}.btns .set:hover{color:#000}
+#tip{position:fixed;z-index:5;max-width:min(300px,calc(100vw - 16px));padding:7px 10px;background:#000;color:var(--ink);border:1px solid var(--acc);font-size:13px;pointer-events:none}
+.btns button,.spd{height:44px;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}
+.btns svg{width:22px;height:22px;flex:none;fill:currentColor;pointer-events:none}
+.btns button:hover{background:var(--ink)}.btns .stop:hover{background:var(--bad)}.btns button:disabled:hover{background:rgba(0,0,0,.6)}
+.btns button:disabled,.spd.off select{pointer-events:none}
+.btns .lit{color:var(--acc);border-color:var(--acc)}.btns .lit:hover{color:#000}
+.spd{position:relative;margin:0;border:1px solid var(--dim);color:inherit}
+.spd select{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.spd:hover{background:var(--ink);color:#000}.spd:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.spd.off{opacity:.45;background:rgba(0,0,0,.6);color:inherit}.spd.off select{cursor:default}
+.spd option{background:#000;color:var(--ink)}
+.over{padding:10px 12px 12px;text-align:center;background:#000;border:solid var(--warn);border-width:1px 0}
+.over div{display:flex;flex-wrap:wrap;gap:0 10px;justify-content:center}
+.over b{display:block;font-size:26px;line-height:1.3;color:var(--warn)}
+#plate.fin{border-color:var(--acc)}#plate.fin b{color:var(--acc)}
+.over button{margin-top:10px;background:#000}.over button:hover{background:var(--ink)}
+#platepop{width:min(460px,calc(100% - 32px));padding:26px 22px;text-align:center;background:#000;color:var(--ink);border:2px solid var(--warn)}
+#platepop::backdrop{background:rgba(0,0,0,.75)}
+#platepop b{display:block;font-size:28px;line-height:1.3;margin-bottom:8px;color:var(--warn)}#platepop span{font-size:16px}
+#platepop.fin{border-color:var(--acc)}#platepop.fin b{color:var(--acc)}
+#platepop div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}#platepop button{min-height:48px;flex:1 1 150px}#platepop .lookbar{display:block;margin-top:16px}
+.camhead{display:flex;justify-content:space-between;gap:12px}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.pct{font-size:36px;font-weight:700;line-height:1;color:var(--acc)}
+.pct:empty{display:none}
+.stage{font-size:18px;font-weight:700}
+.job{overflow-wrap:anywhere;margin:8px 0 0}
+/* progress in character cells, like a console installer */
+progress{appearance:none;-webkit-appearance:none;border:0;width:100%;height:16px;margin:14px 0 10px;display:block;background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 10px)}
+progress::-webkit-progress-bar{background:none}
+progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,var(--acc) 0 7px,#000 7px 10px)}
+progress.low::-webkit-progress-value{background:repeating-linear-gradient(90deg,var(--warn) 0 7px,#000 7px 10px)}
+progress.low::-moz-progress-bar{background:repeating-linear-gradient(90deg,var(--warn) 0 7px,#000 7px 10px)}
+progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,var(--acc) 0 7px,#000 7px 10px)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 22px}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:0}
+dt{color:var(--dim)}
+dd{margin:0;text-align:right;overflow-wrap:anywhere;max-width:60vw}
+.alert{border-color:var(--bad)}.alert h2{color:var(--bad)}
+ul{list-style:none;margin:0;padding:0}
+li{padding:6px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+li:first-child{border:0;padding-top:0}
+li.fault{flex-wrap:wrap;gap:2px 14px;justify-content:space-between}
+li time{color:var(--dim);flex:0 0 74px}
+li span{min-width:0;overflow-wrap:anywhere}
+#shelf li,#usedlist li{flex-wrap:wrap;align-items:center;gap:4px 12px}#shelf li>span:first-child,#usedlist li>span:first-child{flex:1 1 calc(100% - 90px)}#shelf b,#usedlist b{flex:0 0 78px;text-align:right}#shelf .dim,#usedlist .dim{flex:1 1 0}
+#usedlist .left{flex:0 0 100%}#usedlist .left{padding:2px 0 6px}#usedlist .left progress{height:18px;margin:0}#usedlist .gauge{position:relative;margin:9px 0 5px}#usedlist .gauge i{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-3px;background:var(--ink)}#usedlist .ref{display:block}#usedlist .left b{font-size:26px;line-height:1.2;text-align:left;color:var(--acc);margin-right:2px}#usedlist .left .low,#usedlist .left .low b{color:var(--warn)}#usedlist .low{color:var(--warn)}#usedlist .lnk{min-height:32px;padding:3px 0;margin:0}
+#shelf button,#usedlist button{min-height:42px;padding:6px 10px}#used h3{margin-top:18px}
+#movdlg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}#movdlg[hidden]{display:none}#movr{flex:1 1 270px;min-width:0}#movtxt{margin:0 0 8px;min-height:2.8em}#movtxt.bad{color:var(--bad)}#movkey{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0}#movkey dt{font-weight:700;color:var(--ink);padding:0}#movkey dd{margin:0;text-align:left;font-weight:400;color:var(--dim)}
+.mov{display:flex;gap:8px;flex:none}.mov svg{display:block;height:200px;background:var(--field);border:1px solid var(--line)}#movmap{width:200px;touch-action:manipulation;cursor:crosshair}#movmap.off{cursor:default;opacity:.55}#movz{width:24px}#movgo{flex:none;width:268px;height:200px;display:grid;grid-template:repeat(3,1fr)/repeat(4,1fr);gap:4px}#movgo button{margin:0;min-height:0;padding:0;font-weight:700}#movhome{grid-area:2/2}#movgo .tri,#movgo .tri:is(:hover,:disabled,:active){background:none;border:0;box-shadow:none}.mov .tri svg{width:100%;height:100%;background:none;border:0;pointer-events:none}
+.tri path{fill:rgba(0,0,0,.6);stroke:var(--acc);stroke-width:1.5;stroke-linejoin:round}.tri text{fill:var(--ink);font:700 18px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}.tri:active:not(:disabled) path{fill:var(--acc)}.tri:active:not(:disabled) text{fill:#000}@media(hover:hover){.tri:hover:not(:disabled) path{fill:var(--acc)}.tri:hover:not(:disabled) text{fill:#000}}#movstep{width:78px;margin:0;gap:4px;grid-template:repeat(4,1fr)/1fr}#movstep button{min-height:0}
+.mov svg *{vector-effect:non-scaling-stroke}.mov .keep{fill:none;stroke:var(--line);stroke-dasharray:4 4}.mov .grid1{stroke:var(--line);stroke-width:1}.mov .noz{fill:none;stroke:var(--acc);stroke-width:2}.mov .deny{fill:var(--bad);opacity:.35}
+/* The nozzle is to be watched while it moves: the picture gives way until both fit on the screen. */
+.moving .view{max-height:max(190px,calc(100vh - 435px))}
+.mvb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.mvb button{margin:0;min-height:42px;padding:4px}.mvb [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#000;font-weight:700}@media(max-width:760px){.mvb button{font-size:12px;white-space:nowrap;padding:2px}#ctl{scroll-margin-bottom:62px}.moving .view{max-height:none}.mov{width:100%;gap:6px;flex-wrap:wrap}#movstep{order:1;width:100%;grid-template:42px/repeat(4,1fr)}#movhome{font-size:11px}.mov svg{height:auto}#movmap{flex:1 1 0;width:0;aspect-ratio:1}#movz{width:16px;flex:none}#movgo{flex:1.42 1 0;width:0;height:auto}}
+.dlg{width:min(420px,calc(100% - 32px));padding:20px;background:#000;color:var(--ink);border:1px solid var(--acc)}.dlg::backdrop{background:rgba(0,0,0,.75)}#filttl,#patttl,#rstttl,#chkttl,#cardttl{font-size:18px;overflow-wrap:anywhere}.dlg .row button{flex:1}.lookbar progress{margin:10px 0 6px}.lookbar span{display:block;margin-bottom:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.lnk{min-height:0;padding:3px 4px;margin:-3px 0;border:0;text-decoration:underline dotted;text-underline-offset:4px}
+input[type=color]{padding:4px}
+.seg{display:flex;margin:8px 0 12px}.seg button{flex:1;padding:6px 10px}.seg button+button{border-left:0}.seg [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#000}
+.pick{display:flex;align-items:center;gap:8px}.pick select{flex:1}.pick .sw{width:28px;height:28px;margin:0}
+.sw{display:inline-block;width:12px;height:12px;border:1px solid var(--dim);vertical-align:-1px;margin-right:8px}
+button,input,select{font:inherit;color:inherit;border-radius:0}
+button,a.btn{background:none;border:1px solid var(--dim);padding:9px 14px;cursor:pointer;min-height:42px;color:inherit;text-decoration:none}
+a.btn{display:inline-flex;align-items:center;justify-content:center}
+button:hover,a.btn:hover{background:var(--ink);color:#000}
+button.main{background:var(--acc);border-color:var(--acc);color:#000;font-weight:700}
+button.main:hover{background:var(--ink);border-color:var(--ink)}
+.stop{border-color:var(--bad);color:var(--bad)}.stop:hover{background:var(--bad)}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{background:none;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label{display:block;margin:12px 0 0;color:var(--dim)}
+input,select{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);background:var(--field);color:var(--ink);min-height:44px;font-size:16px}
+label.inline{display:flex;align-items:center;gap:8px;margin:0}label.inline select{width:auto;margin:0;min-height:42px;padding:8px;font-size:14px}
+label.check{display:flex;align-items:center;gap:10px;color:var(--ink)}
+label.check input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--acc)}
+input[type=file]{font-size:14px}
+form button{margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.row button{margin-top:0}
+.msg{min-height:1.4em;margin:10px 0 0;color:var(--bad)}.msg.good{color:var(--acc)}.msg.dim{color:var(--dim)}.msg:empty{min-height:0;margin:0}
+.narrow{max-width:460px;margin:0 auto;width:100%}
+.raw{max-height:460px;overflow:auto;margin-top:12px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+#raw td:first-child{color:var(--dim);width:55%}
+.scroll{overflow-x:auto}
+/* The log as a list: one block per print, in as many columns as fit. */
+#jobs thead{display:none}
+#jobs,#jobs tbody{display:block}
+#jobs tr{display:grid;gap:2px 34px;border-bottom:1px solid var(--line);padding:10px 0}#jobs tr:last-child{border:0}
+#jobs td{display:flex;justify-content:space-between;gap:12px;padding:1px 0;border:0;text-align:right;min-width:0}
+#jobs td::before{content:attr(data-l);color:var(--dim);text-align:left;flex:none}
+#jobs td.nm{font-weight:700}
+#d-hist .in{container-type:inline-size}
+@container (min-width:560px){#jobs tr{grid-template-columns:1fr 1fr}}
+@container (min-width:780px){#jobs tr{grid-template-columns:1fr 1fr 1fr}}
+@container (min-width:560px){#jobs td.nm{order:-1;grid-column:1/-1;justify-content:flex-start;text-align:left}#jobs td.nm::before{content:none}}
+code{font-family:inherit;color:var(--ink);overflow-wrap:anywhere}
+/* Wide enough for two facts, or a whole filament, on one line. */
+@media(min-width:680px){
+ dl{grid-template-columns:repeat(2,minmax(0,1fr) minmax(0,1fr))}dt:nth-of-type(even){padding-left:26px}dd{max-width:none}
+ #usedlist li>span:first-child{flex:1 1 140px}#usedlist .dim{flex:0 0 190px;text-align:right}
+}
+/* Phones: the two page buttons sit at the bottom, closed tiles stack like a menu, and the log reads as a list. */
+@media(max-width:599px){
+ header h1::before{content:none}
+ nav:not(:has(:not([hidden]))){display:none}
+ nav{position:fixed;left:0;right:0;bottom:0;gap:0;background:#000;border-top:1px solid var(--dim);padding-bottom:env(safe-area-inset-bottom)}
+ header nav button{flex:1;min-height:50px;border:0;color:var(--ink)}
+ nav button+button{border-left:1px solid var(--line)}
+ header nav :focus-visible{outline-color:var(--acc);outline-offset:-3px}
+ main{padding:10px 10px calc(70px + env(safe-area-inset-bottom));gap:10px}
+ .stack,.top{gap:10px}
+ #d-hist+#rawbox,#d-set-plate{margin-top:-10px}
+ .card{padding:12px}.in{padding:12px}details>summary{padding:12px;min-height:46px}
+ .facts{display:grid;grid-template-columns:auto auto;gap:2px 12px}
+ .lnk{min-height:36px}
+ #matnoz i{display:none}
+ .row button,.row a.btn{flex:1;text-align:center;min-height:46px}
+ form button.main{width:100%;min-height:48px}
+ #raw tr,#raw td{display:block}#raw td:first-child{width:auto;border:0;padding-bottom:0}
+}
+/* The terminal look: green or amber on a tube. "Plain" leaves it all out. Pictures keep their own colors. */
+html.crt{--bg:#020a04;--ink:#4dff88;--dim:#35c266;--line:#14662f;--field:#03120a;--acc:#6bff9d;--glow:61,255,124}
+html.crt.amb{--bg:#0a0500;--ink:#ffb83a;--dim:#d08a1c;--line:#6b450a;--field:#140a00;--acc:#ffca62;--glow:255,176,40}
+.crt body{text-shadow:0 0 1px rgba(var(--glow),.8),0 0 7px rgba(var(--glow),.38)}
+.crt body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px)}
+.crt body::after{content:"";position:fixed;inset:0;z-index:91;pointer-events:none;box-shadow:inset 0 0 110px rgba(0,0,0,.6)}
+.crt .view,.crt #bigimg{position:relative;z-index:92}.crt header{z-index:93}.crt #tip{z-index:94}   /* no lines over pictures */
+/* "Green picture" in the menu of the pictures: both pictures in the terminal's one color, under its lines. Full color is the default. */
+.view.mono>*{filter:grayscale(1) contrast(1.2) brightness(.8) sepia(1) hue-rotate(78deg) saturate(3.6)}
+.amb .view.mono>*{filter:grayscale(1) contrast(1.2) brightness(.8) sepia(1) hue-rotate(-8deg) saturate(4)}
+.crt .view.mono{z-index:0}
+#mmono{display:flex;align-items:center}#mmono svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;pointer-events:none}
+.crt summary:hover .sum{color:var(--ink)}
+.crt header:not(.err):not(.wait){background:var(--bg);color:var(--acc);border-bottom:1px solid var(--acc)}
+.crt header:not(.err):not(.wait) .mark{fill:var(--acc)}.crt header:not(.err):not(.wait) button{border-color:var(--acc);color:var(--acc)}
+.crt header:is(.err,.wait),.crt [aria-pressed=true],.crt button.main{text-shadow:none}
+.crt header h1::after{content:"";display:inline-block;width:.6em;height:1.05em;margin-left:.35em;vertical-align:-.15em;background:currentColor;animation:cur 1.06s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+.crt .card{border-style:double;border-width:3px;background:rgba(var(--glow),.018)}
+.crt .hud,.crt .fold{background:rgba(var(--glow),.055)}.crt .fold:hover{background:var(--line)}
+#boot{display:none}.crt #boot{display:block;margin:0 auto;max-width:420px;padding:0 4px;white-space:pre-wrap;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.crt header h1::after{animation:none}}
+@media(prefers-contrast:more){.crt body{text-shadow:none}.crt body::before,.crt body::after{content:none}}
+</style>
+<script>try{document.documentElement.className={plain:"",amber:"crt amb"}[localStorage.getItem("br.look")]??"crt"}catch(e){document.documentElement.className="crt"}</script>
+</head>
+<body>
+<header id="head"><div class="strip">
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7.37 5.82L4.98 8.45L1.2 11L2.45 6.62L4.21 3.53L8.6 0.8zM9.39 4.36L12.23 4.38L15.8 5.4L12.57 7.24L9.81 7.93L5.8 6.6zM8.3 8.8L12.5 8.8L12.05 9.8L12.05 12.8L12.5 13.8L8.3 13.8L8.75 12.8L8.75 9.8zM8.3 14.6L12.5 14.6L12.05 15.6L12.05 19.4L12.5 20.4L8.3 20.4L8.75 19.4L8.75 15.6zM22.33 5.74L20.15 8.38L16.6 11L17.53 6.68L19.05 3.62L23.2 0.8zM24.35 4.36L27.3 4.38L31 5.4L27.63 7.24L24.76 7.93L20.6 6.6zM23.3 8.8L27.5 8.8L27.05 9.8L27.05 12.8L27.5 13.8L23.3 13.8L23.75 12.8L23.75 9.8zM23.3 14.6L27.5 14.6L27.05 15.6L27.05 18.4L27.5 19.4L23.3 19.4L23.75 18.4L23.75 15.6zM23.6 20.4L27.2 20.4L26.9 22.2L25 24.9L21.8 24.9L21.8 21.6L23.2 21.6zM3.75 21.35L4.55 21.7L6.85 21.7L7.65 21.35L7.65 25.05L6.85 24.7L4.55 24.7L3.75 25.05zM8.35 21.35L9.15 21.7L13.45 21.7L14.25 21.35L14.25 25.05L13.45 24.7L9.15 24.7L8.35 25.05zM14.95 21.35L15.75 21.7L20.25 21.7L21.05 21.35L21.05 25.05L20.25 24.7L15.75 24.7L14.95 25.05zM3 25L0.6 23.6L3 21.5zM4.5 25.8L6.7 25.8L5.41 28.55L2.8 30.8L3.83 28.55zM10.3 25.8L12.5 25.8L11.84 28.99L10.4 31.6L10.26 28.99zM16.7 25.8L18.9 25.8L18.94 28.66L18.8 31L17.36 28.66zM22.7 25.6L24.9 25.6L25.85 28.57L27.4 31L24.27 28.57z"/></svg>
+  <h1 id="title">hub</h1>
+  <button type="button" id="eye" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 1 22 12Q12 23 2 12z"/><circle cx="12" cy="12" r="3.2"/><path id="eyex" d="M4 21L20 3"/></svg></button>
+  <span id="link" role="status"></span>
+  <nav><button id="gear" hidden>Settings</button></nav>
+</div></header>
+<main>
+  <noscript><p class="card">This page needs JavaScript.</p></noscript>
+
+  <svg id="logo" viewBox="-1.2 -1.25 72.9 43.2" role="img" aria-label="Rhizome: bamboo root, in Chinese" hidden><path fill-rule="evenodd" d="M4.82 8.33L6.24 6.72L9.78 7.68L12.55 7.04L15.8 5.4L12.25 4.58L9.42 4.61L6.85 6.02L7.16 5.67L8.6 0.8L4.41 3.68L2.62 6.73L1.2 11zM19.99 8.27L21.2 6.76L24.73 7.68L27.61 7.04L31 5.4L27.32 4.58L24.37 4.6L21.85 5.94L22.12 5.6L23.2 0.8L19.26 3.75L17.7 6.79L16.6 11zM11.75 9.8L12.2 8.8L8.6 8.8L9.05 9.8L9.05 12.8L8.6 13.8L12.2 13.8L11.75 12.8zM11.75 15.6L12.2 14.6L8.6 14.6L9.05 15.6L9.05 19.4L8.6 20.4L12.2 20.4L11.75 19.4zM26.9 22.2L27.2 20.4L23.6 20.4L23.2 21.6L21.8 21.6L21.8 24.9L25 24.9zM6.85 21.85L4.55 21.85L3.75 21.5L3.75 24.9L4.55 24.55L6.85 24.55L7.65 24.9L7.65 21.5zM13.45 21.85L9.15 21.85L8.35 21.5L8.35 24.9L9.15 24.55L13.45 24.55L14.25 24.9L14.25 21.5zM21.05 21.5L20.25 21.85L15.75 21.85L14.95 21.5L14.95 24.9L15.75 24.55L20.25 24.55L21.05 24.9zM3 24.9L3 21.6L0.8 23.6zM24.13 27.14L22.8 25.08L21.2 26.12L22.47 28.06L23.33 29.99L25.07 29.21zM3.35 31.5L3.35 34.6L2.9 35.5L5.5 35.5L5.09 34.67L7.08 33.15L10.38 31.99L10.22 31.01L6.12 31.05L5.05 32.26L5.05 31.5L5.5 30.6L5.07 30.6L5.52 28.58L6.32 25.83L4.48 25.37L3.88 28.22L3.55 30.6L2.9 30.6zM11.9 35.5L14.5 35.5L14.05 34.6L14.05 34.5L14.1 34.56L15.97 33.02L17.12 32.96L17.62 33.85L17.95 34.5L17.95 38.7L17.5 39.6L20.1 39.6L19.65 38.7L19.65 34.5L20.1 33.6L19.43 33.6L18.08 31.44L17.05 31.42L17.27 28.98L17.15 25.52L15.25 25.68L15.73 29.02L15.79 31.39L15.23 31.38L14.05 32.52L14.05 30.7L14.5 29.8L13.75 29.8L12.94 27.6L11.39 25.07L9.81 26.13L11.46 28.4L12.12 29.8L11.9 29.8L12.35 30.7L12.35 34.6zM22.9 39.6L25.5 39.6L25.05 38.7L25.05 32.3L25.5 31.4L22.9 31.4L23.35 32.3L23.35 38.7zM3.35 38.98L2.9 39.6L5.5 39.6L5.05 38.98L5.05 37.12L5.5 36.5L2.9 36.5L3.35 37.12zM11.9 39.6L14.5 39.6L14.05 38.98L14.05 37.12L14.5 36.5L11.9 36.5L12.35 37.12L12.35 38.98zM43.4 2L43.85 1L40.55 1L41 2L41 4.8L40.55 5.8L43.85 5.8L43.4 4.8zM53.55 5.6L53.55 2.2L54 1.2L50.8 1.2L51.25 2.2L51.25 5.6L50.8 6.6L54 6.6zM40.58 6.9L35.8 8.6L40.75 9.69L44.32 9.19L48.6 7.8L44.18 6.95zM26.75 12.8L26.75 9.8L27.2 8.8L23.6 8.8L24.05 9.8L24.05 12.8L23.6 13.8L27.2 13.8zM43.4 11L43.85 10L40.55 10L40.8 10.55L37.72 12.73L36.38 15.18L35.4 18.6L38.23 16.44L40.03 14.31L40.9 10.79L41 11L41 13.6L40.55 14.6L43.85 14.6L43.4 13.6zM46.45 11.64L43.8 10.6L44.5 13.36L45.92 14.59L48.2 15.6L47.48 13.21zM26.75 15.6L27.2 14.6L23.6 14.6L24.05 15.6L24.05 18.4L23.6 19.4L27.2 19.4L26.75 18.4zM43.4 16.4L43.85 15.4L40.55 15.4L41 16.4L41 19L40.55 20L43.85 20L43.4 19zM33.65 21.5L32.85 21.85L28.75 21.85L27.95 21.5L27.95 24.9L28.75 24.55L32.85 24.55L33.65 24.9zM38.25 21.85L35.15 21.85L34.35 21.5L34.35 24.9L35.15 24.55L38.25 24.55L39.05 24.9L39.05 21.5zM43.85 21.85L40.55 21.85L39.75 21.5L39.75 24.9L40.55 24.55L43.85 24.55L44.65 24.9L44.65 21.5zM50.65 21.5L49.85 21.85L46.15 21.85L45.35 21.5L45.35 24.9L46.15 24.55L49.85 24.55L50.65 24.9zM39.2 37.4L41.4 39.6L44.8 39.6L47 37.4L47 33.4L44.8 31.2L43.78 31.2L43.63 28.48L43.13 25.41L41.27 25.79L41.97 28.72L42.27 31.2L41.4 31.2L39.2 33.4zM44.1 37.9L42.1 37.9L40.9 36.7L40.9 34.1L42.1 32.9L44.1 32.9L45.3 34.1L45.3 36.7zM29.7 32.95L32.88 32.95L29.37 37.73L28.6 37.35L28.6 39.95L29.5 39.5L34.9 39.5L35.8 39.95L35.8 37.35L34.9 37.8L31.4 37.8L35.23 33.11L35.8 33.4L35.8 31.2L36.41 28.82L37.5 25.9L35.7 25.3L34.79 28.38L34.26 31.25L30.48 31.25L30.74 28.64L30.95 25.63L29.05 25.57L29.06 28.56L29 30.9L28.8 30.8L28.8 33.4zM60.25 0.75L59.45 1.1L54.95 1.1L54.15 0.75L54.15 3.45L54.95 3.1L59.45 3.1L60.25 3.45zM63.15 2.2L63.6 1.2L60.4 1.2L60.85 2.2L60.85 5.6L60.4 6.6L63.6 6.6L63.15 5.6zM59.45 6.1L54.95 6.1L54.15 5.75L54.15 8.25L54.95 7.9L59.45 7.9L60.25 8.25L60.25 5.75zM53.55 11.6L53.55 8.4L54 7.4L50.8 7.4L51.25 8.4L51.25 11.6L50.8 12.6L54 12.6zM63.15 8.4L63.6 7.4L60.4 7.4L60.85 8.4L60.85 11.8L60.4 12.8L63.6 12.8L63.15 11.8zM59.45 11.3L54.95 11.3L54.15 10.95L54.15 13.45L54.95 13.1L59.45 13.1L60.25 13.45L60.25 10.95zM59.59 17.92L59.4 18.2L59.75 18.09L60.21 18.56L63.51 20.45L66.6 21.2L64.76 18.6L62.72 16.98L63.93 16.27L65.6 13.6L62.56 14.42L60.96 15.9L55.4 13.6zM55.19 20.49L56.77 19.31L58.4 17.4L55.95 17.94L54.17 18.77L53.65 19.42L53.55 19.2L53.55 14.4L54 13.4L50.8 13.4L51.25 14.4L51.25 19.2L50.8 20.2L53.03 20.2L52.4 21zM55.85 21.85L52.15 21.85L51.35 21.5L51.35 24.9L52.15 24.55L55.85 24.55L56.65 24.9L56.65 21.5zM61.45 21.85L58.15 21.85L57.35 21.5L57.35 24.9L58.15 24.55L61.45 24.55L62.25 24.9L62.25 21.5zM66 23.2L63 21.6L63 24.9zM64.5 39.6L67.5 39.6L69.4 37.7L67.1 37.7L66.9 37.9L65.1 37.9L64 36.8L64 36.2L69 36.2L69 36.15L69.7 36.15L69.7 33.4L67.5 31.2L65.6 31.2L63.25 27.67L60.67 24.93L59.33 26.27L61.95 28.73L64.09 31.61L62.3 33.4L62.3 37.4zM68 34.75L64 34.75L64 34L65.1 32.9L66.9 32.9L68 34zM49.05 38.7L48.6 39.6L51.2 39.6L50.75 38.7L50.75 34.33L52.02 32.94L52.71 32.89L53.21 33.8L53.1 33.8L53.55 34.7L53.55 38.7L53.1 39.6L55.7 39.6L55.25 38.7L55.25 34.7L55.7 33.8L55.67 33.8L56.51 32.95L57.21 32.89L57.71 33.8L57.6 33.8L58.05 34.7L58.05 38.7L57.6 39.6L60.2 39.6L59.75 38.7L59.75 34.7L60.2 33.8L59.57 33.8L59.63 33.76L58.19 31.51L55.69 31.45L54.55 32.85L53.69 31.51L53.23 31.5L53.98 28.99L54.92 25.83L53.08 25.37L52.42 28.61L51.84 31.47L51.18 31.46L50.75 32.03L50.75 31.9L51.2 31L50.54 31L50.1 28.15L48.86 25.2L47.14 26L48.5 28.65L49.02 31L48.6 31L49.05 31.9z"/></svg>
+
+  <div id="boot" hidden></div>
+
+  <form id="setup" class="card narrow" hidden>
+    <h2>Set up Rhizome</h2>
+    <label id="rolebox" hidden>Use this board as<select name="role"><option value="hub">Hub for a printer</option><option value="camera">Camera only, for another hub</option></select></label>
+    <label>Wi-Fi network (2.4 GHz)<input name="ssid" list="nets" required maxlength="32" autocomplete="off" autocapitalize="none"></label>
+    <datalist id="nets"></datalist>
+    <label>Wi-Fi password<input name="wifi_password" type="password" maxlength="64" autocomplete="off"></label>
+    <label>Choose a hub password (at least 16 characters; a few words are easiest)<input name="password" type="password" required minlength="16" maxlength="64" autocomplete="new-password"></label>
+    <p class="dim legal">Use Rhizome only on your own network, and only with your own printer. A camera-only board needs no printer. Using it on another party's network or service, such as Bambu Lab's cloud, may break their terms of use. Rhizome isn't affiliated with Bambu Lab and comes without any warranty.</p>
+    <button class="main">Save and connect</button>
+    <p class="msg" role="alert"></p>
+  </form>
+
+  <form id="login" class="card narrow" hidden>
+    <h2>Log in</h2>
+    <label>Hub password<input name="password" type="password" required maxlength="64" autocomplete="current-password"></label>
+    <button class="main">Log in</button>
+    <p class="msg" role="alert"></p>
+  </form>
+
+  <section id="lan" class="card narrow" role="alert" hidden>
+    <h2>LAN Only mode is off</h2>
+    <p>Rhizome only works with a printer in LAN Only mode. It isn't connected to your printer and sends it nothing.</p>
+    <p>Turn on LAN Only mode in the printer's network settings. Rhizome then connects by itself.</p>
+    <p class="dim">Waiting for the printer...</p>
+    <button id="lanset">Printer settings</button>
+    <p class="dim legal">Use Rhizome only with your own printer on your own network. Using it on another party's network or service, such as Bambu Lab's cloud, may break their terms of use. Rhizome isn't affiliated with Bambu Lab and comes without any warranty.</p>
+  </section>
+
+  <div id="dash" class="stack" hidden>
+    <section class="card alert" id="errs" hidden><h2>Printer errors</h2><ul id="errlist"></ul></section>
+    <div class="top" id="top">
+    <section class="card" id="prevcard">
+      <div class="camhead"><h2>Print</h2><span class="dim" id="prevnote" data-tip="Filament and print time, as estimated by the slicer"></span></div>
+      <div class="shot" id="shot">
+        <div class="hud" id="hud">
+          <div class="now"><span class="pct" id="pct"></span><span class="stage" id="stage"></span></div>
+          <div id="mat"><span id="matfil"></span><span class="dim" id="matnoz"></span></div>
+          <p class="job" id="job"></p>
+        </div>
+        <div class="hud low" id="prog" hidden><progress id="bar" max="100" value="0" aria-label="Print progress"></progress><div class="facts" id="facts"></div></div>
+        <div id="plate" class="over" role="status" hidden></div><div id="pause" class="over" hidden><b>Paused <span class="ptime"></span></b><span id="pnote"></span></div>
+        <div class="hud low" id="low">
+          <div id="ready" role="status" hidden><span class="lamp" id="lamp"></span><b id="readytxt"></b><button id="platebtn" hidden>Plate is clean</button><button id="chkbtn" hidden>Check plate now</button><span id="platetxt"></span><span class="dim" id="lasttxt"></span></div></div>
+        <button type="button" class="fold" id="vidbar" aria-expanded="true" aria-controls="vid"><b>Video</b><span class="dim" id="vidsum"></span></button>
+        <div class="frame" id="vid"><div class="view" id="view">
+          <canvas id="camimg" class="big" width="1680" height="1080" role="img" aria-label="Live view from the printer's camera"></canvas><p id="camwait" role="status" hidden></p>
+          <img id="prev" class="small tl" alt="Preview of the print" draggable="false" hidden>
+          </div><div id="modes" hidden></div>
+          <p class="msg" id="camerr" role="status"></p>
+        </div>
+        <div id="ctl" hidden>
+          <button type="button" class="fold" id="ctlbar" aria-expanded="false" aria-controls="ctlin"><b>Controls</b><span id="ctlsum"></span></button>
+          <div id="ctlin" hidden>
+            <div class="btns">
+              <button id="cstop" class="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg></button>
+              <button id="cpause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5L12.5 12L2 19.5zM14.5 5h3v14h-3zM19.5 5h3v14h-3z"/></svg></button>
+              <button type="button" id="cpat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5l7.5 7l-7.5 7zM10 5l7.5 7l-7.5 7zM18.5 5h3v14h-3z"/></svg></button>
+              <label class="spd" id="spd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l9.5 7L2 19zM12.5 5l9.5 7l-9.5 7z"/></svg><select id="cspeed" aria-label="Print speed"><option value="1">Silent</option><option value="2">Standard</option><option value="3">Sport</option><option value="4">Ludicrous</option></select></label>
+              <button id="clight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM8 18.5h8v1.5H8zM9.5 21h5v1.5h-5z"/></svg></button>
+              <button type="button" id="cmove" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l4 5h-3v5h5V8l5 4l-5 4v-3h-5v5h3l-4 5l-4-5h3v-5H6v3l-5-4l5-4v3h5V6H8z"/></svg></button>
+              <button type="button" id="mmono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" stroke-width="3.4"/><circle cx="12" cy="12" r="9.2" stroke-width="3.6" stroke-dasharray="3.6 3.626"/></svg></button>
+            </div>
+            <div id="movdlg" role="group" aria-label="Move the axes" hidden>
+              <div class="mov">
+                <svg id="movmap" viewBox="0 0 180 180" role="img" aria-label="The plate from above, front at the bottom"><path class="grid1" d="M45 0V180M90 0V180M135 0V180M0 45H180M0 90H180M0 135H180"/><rect class="keep" x="5" y="5" width="170" height="170"/><g id="movnoz" hidden><circle class="noz" r="6"/><path class="noz" d="M-11 0H11M0 -11V11"/></g></svg>
+                <svg id="movz" viewBox="0 0 44 180" preserveAspectRatio="none" aria-hidden="true"><rect class="deny" y="170" width="44" height="10"/><path id="movzl" class="noz" d="M0 0H44"/></svg>
+                <div class="mvb" id="movstep" role="group" aria-label="Size of a step"></div>
+                <div id="movgo" role="group" aria-label="One step per tap"><button type="button" id="movhome">Home</button></div>
+              </div>
+              <div id="movr"><p id="movtxt" role="status"></p>
+                <dl id="movkey"><dt>X</dt><dd>the head, left and right</dd><dt>Y</dt><dd>the plate: Y+ slides it toward you</dd><dt>Z</dt><dd>the head, up and down</dd></dl></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="msg" id="cmsg" role="status"></p>
+    </section>
+    </div>
+    <div class="grid">
+      <details class="card" id="d-temps"><summary><b>Temperatures</b><span class="sum" id="s-temps"></span></summary><div class="in"><dl id="temps"></dl></div></details>
+      <details class="card" id="d-fans"><summary><b>Fans and speed</b><span class="sum" id="s-fans"></span></summary><div class="in"><dl id="fans"></dl></div></details>
+      <details class="card" id="d-fil"><summary><b>Filament</b><span class="sum" id="s-fil"></span></summary><div class="in"><dl id="fil"></dl>
+        <div id="used" hidden>
+          <h3>Filament used</h3>
+          <div class="seg" id="useseg" role="group" aria-label="Which prints to count"><button type="button" id="usince">Since reset</button><button type="button" id="uwhole">All prints</button></div>
+          <ul id="usedlist"></ul>
+          <div id="shelfbox" hidden><h3>On the shelf</h3><ul id="shelf"></ul></div>
+          <p class="msg" id="unew" role="status" hidden></p>
+          <div class="row"><button type="button" class="main" id="ureel">New reel</button><button type="button" id="uadd">Add a spool</button><button type="button" id="uzero">Reset all counters</button></div>
+          <p class="msg" id="usedmsg" role="status"></p>
+          <p class="dim">Weights come from the slicer. A stopped print counts by its progress. The printer reports only a type and a color. "New reel" tells the hub what it really is.</p>
+        </div></div></details>
+    </div>
+    <div class="grid">
+      <details class="card" id="d-hw"><summary><b>Printer</b><span class="sum" id="s-hw"></span></summary><div class="in"><dl id="hw"></dl><p class="dim" id="note" hidden></p></div></details>
+      <details class="card" id="d-hub"><summary><b>Hub</b><span class="sum" id="s-hub"></span></summary><div class="in"><dl id="hub"></dl></div></details>
+      <details class="card" id="d-events"><summary><b>Recent events</b><span class="sum" id="s-events"></span></summary><div class="in"><ul id="events"></ul></div></details>
+    </div>
+    <details class="card" id="d-hist"><summary><b>Print log</b><span class="sum" id="s-hist"></span></summary><div class="in">
+      <p class="dim" id="histnote"></p>
+      <div class="scroll"><table id="jobs"><thead><tr><th>Started</th><th>Print</th><th>Result</th><th>Time</th><th>Estimate</th><th>Filament</th><th>Nozzle &deg;C</th><th>Bed &deg;C</th><th>Part fan %</th><th>Samples</th></tr></thead><tbody id="jobrows"></tbody></table></div>
+      <div class="row" id="logfiles" hidden><button type="button" id="older" hidden>Older prints</button><a class="btn" href="/api/file?name=jobs.csv" download>All prints (CSV)</a><a class="btn" href="/api/file?name=events.csv" download>All events (CSV)</a></div>
+      <p class="dim" id="filenote" role="status" hidden></p>
+    </div></details>
+    <details class="card" id="rawbox"><summary><b>All data from the printer</b><span class="sum" id="s-raw"></span></summary><div class="in">
+      <label>Filter<input id="q" type="search" placeholder="for example ams, nozzle, ipcam" autocomplete="off" autocapitalize="none"></label>
+      <div class="raw"><table><tbody id="raw"></tbody></table></div>
+    </div></details>
+  </div>
+
+  <div id="vmenu" role="menu" aria-label="Picture options" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+  <dialog id="platepop" aria-labelledby="platettl"></dialog>
+  <dialog id="patdlg" class="dlg" aria-labelledby="patttl"><form id="patform">
+    <b id="patttl">Pause at layer</b><p class="dim" id="patwhat"></p>
+    <label>Layer<input id="patin" type="number" inputmode="numeric" min="2" step="1" required></label>
+    <p class="msg" id="patmsg" role="alert"></p>
+    <div class="row"><button class="main" id="patgo">Set</button><button type="button" id="patoff">Remove pause</button><button type="button" id="patx">Close</button></div>
+  </form></dialog>
+  <dialog id="fildlg" class="dlg" aria-labelledby="filttl"><form id="usedform">
+    <b id="filttl"></b><p class="dim" id="usedwhat"></p>
+    <div class="row" id="uquick"></div>
+    <label id="ukindbox" hidden>This is<select id="ukind"></select></label>
+    <label id="ukeepbox" hidden><span id="ukeepq"></span><select id="ukeep"><option value="1">Keep it on the shelf</option><option value="">It is empty</option></select></label>
+    <div id="ukindof">
+    <label>Filament<select id="ufam"></select></label>
+    <label id="ucolbox">Color<span class="pick"><i class="sw" id="usw"></i><select id="ucol"></select></span></label>
+    <div id="uother"><label>Type or name, for example PETG<input id="utype" list="utypes" maxlength="19" autocomplete="off" required></label>
+    <datalist id="utypes"><option>PLA<option>PLA+<option>PLA-CF<option>PETG<option>TPU<option>ABS<option>ASA<option>PVA</datalist>
+    <label>Color<input id="ucolor" type="color"></label></div>
+    </div>
+    <div id="ustart"><label>Start weight in grams<input id="ugrams" type="number" inputmode="decimal" min="0" max="20000" step="any" autocomplete="off"></label><label>A full spool holds<select id="usize"><option value="200">200 g</option><option value="250">250 g</option><option value="500">500 g</option><option value="750">750 g</option><option value="1000" selected>1 kg</option><option value="2000">2 kg</option><option value="3000">3 kg</option><option value="5000">5 kg</option></select></label><p class="dim" id="uleft"></p></div>
+    <label class="check" id="ulinkbox" hidden><input type="checkbox" id="ulink" checked><span>Use this for the next prints too, when the printer reports the same type and color</span></label>
+    <p class="msg" id="fildmsg" role="alert"></p>
+    <div class="row"><button class="main">Save</button><button type="button" id="ucancel">Cancel</button></div>
+  </form></dialog>
+
+  <dialog id="carddlg" class="dlg" aria-labelledby="cardttl"><b id="cardttl">Format this card?</b><p id="cardtxt"></p><p>The hub can format it now. <b>That erases everything on the card.</b></p>
+    <div class="row"><button type="button" class="main" id="cardyes">Format card</button><button type="button" id="cardno">Not now</button></div></dialog>
+  <dialog id="chkdlg" class="dlg" aria-labelledby="chkttl"><b id="chkttl"></b><p id="chktxt" role="status"></p><p class="msg" id="chkmsg" role="alert"></p><div class="row" id="chkrow"></div></dialog>
+  <dialog id="rstdlg" class="dlg" aria-labelledby="rstttl"><form id="rstform">
+    <b id="rstttl"></b><p class="dim">Starts a new reel of this filament: the counter goes to zero and the reel gets a new word. The print log and All prints stay.</p>
+    <label>Filament on the spool now, in grams<input id="rstg" type="number" inputmode="decimal" min="0" max="20000" step="any" autocomplete="off"></label>
+    <label>A full spool holds<select id="rstsize"><option value="200">200 g</option><option value="250">250 g</option><option value="500">500 g</option><option value="750">750 g</option><option value="1000" selected>1 kg</option><option value="2000">2 kg</option><option value="3000">3 kg</option><option value="5000">5 kg</option></select></label>
+    <div class="row" id="rstq"><button type="button" value="1000">New 1 kg</button><button type="button" value="500">New 500 g</button><button type="button" value="250">New 250 g</button></div>
+    <p class="dim">Without the empty spool. Leave the weight empty if you don't know; you can enter it later under Change.</p>
+    <p class="msg" id="rstmsg" role="alert"></p>
+    <div class="row"><button class="main">Reset</button><button type="button" id="rstx">Cancel</button></div>
+  </form></dialog>
+
+  <!-- Only on a board that is just a camera -->
+  <div id="wall" class="stack" hidden>
+    <section class="card" id="bigcam" hidden>
+      <div class="camhead"><h2 id="bigname"></h2><span class="dim" id="bignote"></span></div>
+      <canvas id="bigimg" width="640" height="480" role="img" aria-label="Live view"></canvas>
+      <p class="msg" id="bigerr" role="status"></p>
+    </section>
+    <p class="dim" id="wallnote"></p>
+  </div>
+
+  <div id="settings" class="stack" hidden>
+    <h3 class="hubonly">Printer</h3>
+    <div class="grid hubonly"><details class="card" id="d-set-printer"><summary><b>Connection</b><span class="sum" id="s-set-printer"></span></summary><div class="in"><form id="printer">
+      <div id="found" class="dim">Looking for printers...</div>
+      <label>IP address<input name="ip" required inputmode="decimal" maxlength="15" autocomplete="off"></label>
+      <label>Serial number<input name="serial" required maxlength="20" autocomplete="off" autocapitalize="characters"></label>
+      <label>Name (optional)<input name="name" maxlength="39" autocomplete="off"></label>
+      <label>LAN access code<input name="code" type="password" maxlength="31" autocomplete="off"></label>
+      <button class="main">Save printer</button>
+      <p class="msg" role="alert"></p>
+    </form></div></details>
+    <details class="card" id="d-set-controls"><summary><b>Controls</b><span class="sum" id="s-set-controls"></span></summary><div class="in"><form id="controls">
+      <label class="check"><input name="enable" type="checkbox">Show pause, stop, light and speed controls</label>
+      <label class="check"><input name="moves" type="checkbox">Also move the axes</label>
+      <p class="dim">For an A1 mini, with nothing printing and the plate marked clean. The nozzle stays 10 mm above the plate and 5 mm from the end of every axis; only homing goes lower. Stay next to the printer: the hub can't stop a move that has begun, and the printer's power switch can. The hub uses commands that Bambu Lab doesn't document for this.</p>
+      <p class="dim">On an A1 mini only the light works as it is. The others need Developer Mode, which you turn on at the printer under its LAN Only settings. Without it, Stop print does nothing here: use the printer's own screen. Anyone who can log in to this hub can then control the printer.</p>
+      <button>Save</button>
+      <p class="msg" role="alert"></p>
+    </form></div></details>
+    <details class="card" id="d-set-cert"><summary><b>Certificate</b><span class="sum" id="s-set-cert"></span></summary><div class="in">
+      <p class="dim">The hub remembers the printer's certificate and won't send the access code if it changes. Reset it only if you replaced the printer's board or did a factory reset.</p>
+      <p><code id="cert"></code></p>
+      <button id="trust">Reset certificate</button>
+    </div></details></div>
+    <h3>Cameras</h3>
+    <div class="grid"><details class="card" id="d-set-camera"><summary><b id="camttl">Hub camera</b><span class="sum" id="s-set-camera"></span></summary><div class="in"><form id="camera">
+      <p class="dim hubonly">The camera on the hub's own board. It's on the Cameras page; the dashboard shows the printer's camera.</p>
+      <label>Picture size<select name="resolution"></select></label>
+        <label>JPEG quality (10 is best, 40 is smallest)<input name="quality" type="number" min="10" max="40" required></label>
+        <label class="check"><input name="hmirror" type="checkbox">Mirror left to right</label>
+        <label class="check"><input name="vflip" type="checkbox">Flip upside down</label>
+      <label>Frame limit (per second)<input name="fps" type="number" min="1" max="15" required></label>
+      <label class="check"><input name="open" type="checkbox">Allow this camera's pictures without login</label>
+      <p class="dim">For a display or another device that can't log in. Anyone on your network can then open <code>/capture</code> at the hub's address.</p>
+      <button class="main">Save camera</button>
+      <p class="msg" role="alert"></p>
+    </form></div></details>
+    <details class="card hubonly" id="d-set-netcams"><summary><b>Network cameras</b><span class="sum" id="s-set-netcams"></span></summary><div class="in"><form id="netcams">
+      <p class="dim">The Cameras page shows the printer's camera, and the hub's if it has one. Add up to 4 more XIAO ESP32S3 Sense boards with Rhizome, set up as "Camera only". Their address is on that board, under Settings > What this board is for, and the token is made there under Settings > Access token. To remove a camera, clear its address.</p>
+      <div id="netrows"></div>
+      <p class="dim">Pictures over 300 KB aren't shown on the Cameras page.</p>
+      <button class="main">Save cameras</button>
+      <p class="msg" role="alert"></p>
+    </form></div></details></div>
+    <details class="card hubonly" id="d-set-plate"><summary><b>Clean Plate Club</b><span class="sum" id="s-set-plate"></span></summary><div class="in">
+      <label class="check"><input id="cpc" type="checkbox">Check the plate with the printer's camera</label>
+      <p class="dim">After a finished print the hub looks at the parked plate. Once it has seen the print there and then sees it gone, it marks the plate clean by itself. When you press "Plate is clean", it looks first.</p>
+      <p class="dim">"Check plate now" on the dashboard works without this. It only looks, and asks you to confirm.</p>
+      <p class="dim">For an A1 mini with a gold plate. It ends the reminder when it sees that the print is gone. Only you can say that the plate is clean: the camera doesn't see the front right corner, about 3 x 7 cm and more after a tall print, and it can miss gold, yellow or tan prints and pieces under about 8 mm. If the printer's light is off it turns it on for a moment, which needs the printer controls.</p>
+      <p class="msg" id="cpcmsg" role="status"></p>
+    </div></details>
+    <h3>Hub</h3>
+    <div class="grid"><details class="card" id="d-set-look"><summary><b>Look</b><span class="sum" id="s-set-look"></span></summary><div class="in">
+      <label>This page looks like<select id="look"><option value="green">A green terminal</option><option value="amber">An amber terminal</option><option value="plain">Plain</option></select></label>
+      <p class="dim">Kept in this browser. Camera pictures and filament colors stay as they are.</p>
+    </div></details>
+    <details class="card" id="d-set-wifi"><summary><b>Wi-Fi</b><span class="sum" id="s-set-wifi"></span></summary><div class="in"><form id="wifi">
+      <label>Network<input name="ssid" required maxlength="32" autocomplete="off" autocapitalize="none"></label>
+      <label>Password<input name="wifi_password" type="password" maxlength="64" autocomplete="off"></label>
+      <button>Save and restart</button>
+      <p class="msg" role="alert"></p>
+    </form></div></details>
+    <details class="card" id="d-set-hub"><summary><b>Clock<span class="hubonly">, print files</span>, restart</b><span class="sum" id="s-set-hub"></span></summary><div class="in">
+      <label class="check"><input id="ntp" type="checkbox">Set the clock from the internet (pool.ntp.org)</label>
+      <p class="dim">The print log needs the date and time. If this is off, the hub takes the time from your browser when you open this page, and has none after a power cut until then.</p>
+      <div class="hubonly"><label class="check"><input id="files" type="checkbox">Read the print file from the printer</label>
+      <p class="dim">Gives the preview picture, filament weight and slicer estimate. The hub reads the first part of the file once per print. Cameras pause for a few seconds meanwhile.</p></div>
+      <p class="msg" id="ntpmsg" role="status"></p>
+      <div class="row"><button id="restart">Restart</button><button id="logout">Log out everywhere</button></div>
+    </div></details>
+    <details class="card hubonly" id="d-set-card"><summary><b>microSD card</b><span class="sum" id="s-set-card"></span></summary><div class="in"><form id="cardform">
+      <p id="cardnow"></p>
+      <p class="dim">New card, or one that can't be used? The hub formats it the way it needs. <b>This erases everything on the card</b>, the print log and the reel counts too.</p>
+      <label>Hub password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Format card</button>
+      <p class="msg" role="alert"></p>
+    </form></div></details>
+    <details class="card" id="d-set-update"><summary><b>Update</b><span class="sum" id="s-set-update"></span></summary><div class="in"><form id="update">
+      <p class="dim">Installs a new version from a file on this device, over Wi-Fi. After building in VS Code it is <code id="binpath"></code>. Use a file built for this board. The hub never looks for updates itself.</p>
+      <p class="dim" id="upsig" hidden>This hub only installs files signed by Rhizome. Anything else goes on by cable.</p>
+      <label>Firmware file<input name="file" type="file" accept=".bin,application/octet-stream" required></label>
+      <label>Hub password<input name="password" type="password" required maxlength="64" autocomplete="current-password"></label>
+      <button class="main">Install and restart</button>
+      <progress id="upbar" max="100" value="0" aria-label="Upload" hidden></progress>
+      <p class="msg" role="alert"></p>
+      <p class="dim">During a print it asks first: the print goes on without the hub. If the new version doesn't start properly, the hub goes back to this one by itself. Leave it plugged in for a minute after the update.</p>
+    </form></div></details>
+    <details class="card" id="d-set-role" hidden><summary><b>What this board is for</b><span class="sum" id="s-set-role"></span></summary><div class="in">
+      <p id="roletxt"></p>
+      <p class="dim">A hub connects to a printer. "Camera only" hides everything about the printer and never connects to one, so another hub can show this board's camera. Printer settings are kept either way.</p>
+      <button id="rolebtn"></button>
+      <p class="msg" id="rolemsg" role="status"></p>
+    </div></details>
+    <details class="card" id="d-set-pw"><summary><b>Hub password</b><span class="sum" id="s-set-pw"></span></summary><div class="in"><form id="password">
+      <label>Password now<input name="password" type="password" required maxlength="64" autocomplete="current-password"></label>
+      <label>New password (at least 16 characters; a few words are easiest)<input name="new" type="password" required minlength="16" maxlength="64" autocomplete="new-password"></label>
+      <label>New password again<input name="again" type="password" required maxlength="64" autocomplete="new-password"></label>
+      <p class="dim">Logs out every browser. If you forget it, hold BOOT for 8 seconds: that erases all settings.</p>
+      <button>Change password</button>
+      <p class="msg" role="alert"></p>
+    </form></div></details>
+    <details class="card" id="d-set-token"><summary><b>Access token</b><span class="sum" id="s-set-token"></span></summary><div class="in">
+      <p class="dim">A read-only token lets a dongle or script read everything on the dashboard, with all cameras and the print log. It can't change anything.</p>
+      <p><code id="token"></code></p>
+      <div class="row"><button id="tokon">Create new token</button><button id="tokoff">Turn off</button></div>
+    </div></details>
+    <details class="card" id="d-set-restore"><summary><b>Export and import settings</b><span class="sum" id="s-set-restore"></span></summary><div class="in"><form id="restore">
+      <p class="dim">For settings only. Firmware goes under Update. Saves the printer's name, address and serial number, all camera settings and the options on this page. Wi-Fi details, passwords, the access code and the token are left out. Keep the file private anyway: it shows your serial number and addresses.</p>
+      <div class="row"><button type="button" id="export">Export settings</button></div>
+      <label>Import a settings file<input name="file" type="file" accept=".json,application/json"></label>
+      <div id="impbox" hidden>
+        <p>This replaces your current settings with:</p>
+        <ul id="implist"></ul>
+        <label id="impcode">LAN access code of this printer<input name="code" type="password" maxlength="31" autocomplete="off"></label>
+        <button class="main">Import settings</button>
+      </div>
+      <p class="msg" role="alert"></p>
+    </form></div></details></div>
+  </div>
+</main>
+<script>
+"use strict";
+const PAGE="1.7.0";                    // must match include/version.h (checked by test/host/run.sh)
+const $=id=>document.getElementById(id);
+let co=false;                           // this board is only a camera, without a printer
+let view="",timer=0,raw={},seen={},rawAt=0;
+const LINKS={unconfigured:"No printer set up",no_wifi:"Hub is off Wi-Fi",connecting:"Connecting to printer",online:"Connected",
+ unreachable:"Printer not reachable",bad_code:"Access code refused",cert_changed:"Printer certificate changed",mqtt_failed:"Printer refused the connection",lan_off:"Not connected"};
+const STATES={IDLE:"Idle",RUNNING:"Printing",PAUSE:"Paused",PREPARE:"Preparing",FINISH:"Finished",FAILED:"Stopped",SLICING:"Slicing"};
+
+// The eye beside the printer's name. A default name holds part of the serial number, and it's in every screenshot.
+let eyeOff=false,eyeName="";
+function eyeDraw(name,off){
+  eyeName=name;eyeOff=off;const e=$("eye"),t=off?"Printer's name hidden. Show it":"Printer's name shown. Hide it";
+  if($("title").textContent!==(off?"printer":name))$("title").textContent=off?"printer":name;
+  e.setAttribute("aria-pressed",off);if(e.title!==t){e.title=t;e.setAttribute("aria-label",t)}e.hidden=co||!["dash","settings"].includes(view)}
+const lim=ms=>AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
+async function api(path,body){
+  const o=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{};
+  let r;
+  if(!body)o.signal=lim(20000);                          // reading: a request that hangs must not stop the page
+  try{r=await fetch("/api/"+path,o)}catch(e){throw Object.assign(new Error("Hub not reachable"),{offline:true})}
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&path!=="login"&&view!=="login")start();   // logged out, or the hub restarted
+  if(!r.ok)throw Object.assign(new Error(j.error||"Request failed"),{status:r.status});
+  return j;
+}
+function show(v){
+  view=v;camStop();vmShut();if(v!=="dash")for(const d of document.querySelectorAll("dialog[open]"))d.close();
+  for(const s of["setup","login","lan","dash","settings","wall"])$(s).hidden=s!==v;
+  $("logo").toggleAttribute("hidden",!["setup","login","lan"].includes(v));$("boot").hidden=!["setup","login"].includes(v);$("boot").textContent="RHIZOME "+PAGE+"\nLOCAL NETWORK ONLY. NO CLOUD, NO ACCOUNT.\nREADY.";
+  const inn=["dash","settings","wall"].includes(v);$("gear").hidden=!inn;$("eye").hidden=co||!["dash","settings"].includes(v)||!eyeName;
+  $("gear").textContent=v==="settings"?co?"Camera":"Dashboard":"Settings";
+}
+function link(text,cls){$("link").textContent=text;$("head").className=cls||""}
+// The reading that a rolled-up tile shows in its title line.
+function sum(id,text,warn){const e=$("s-"+id);e.textContent=text||"";e.className="sum"+(warn?" warn":"")}
+// Which tiles are open is remembered in this browser. The raw data tile isn't: it keeps the hub busy.
+let opened={};try{opened=JSON.parse(localStorage.getItem("br.open"))||{}}catch(e){}
+for(const d of document.querySelectorAll('details[id^="d-"]')){
+  if(opened[d.id]===1)d.open=true;
+  d.addEventListener("toggle",()=>{if(d.open)opened[d.id]=1;else delete opened[d.id];try{localStorage.setItem("br.open",JSON.stringify(opened))}catch(e){}
+    if(d.id==="d-hist"&&d.open){histAt=0;if(view==="dash")tick()}});
+}
+function rows(id,list){
+  const dl=$(id);dl.textContent="";
+  for(const[k,v]of list){
+    if(v===undefined||v===null||v==="")continue;
+    const a=document.createElement("dt"),b=document.createElement("dd");
+    a.textContent=k;if(v instanceof Node)b.append(v);else b.textContent=v;dl.append(a,b);
+  }
+  if(!dl.children.length){const a=document.createElement("dt");a.textContent="No data yet";dl.append(a)}
+}
+const deg=(a,b)=>a===undefined?undefined:Math.round(a)+(b?" / "+Math.round(b):"")+" °C";
+const onoff=v=>v===undefined||v===null?undefined:v===true||v==="enable"||v==="on"?"On":"Off";
+function dur(m){return m>=60?Math.floor(m/60)+" h "+m%60+" min":m+" min"}
+function up(s){const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+" d "+h+" h":h?h+" h "+m+" min":m+" min"}
+const clock=s=>new Date(Date.now()-s*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+function spool(t){
+  const s=document.createElement("span");
+  if(!t||!t.type){s.textContent="Empty";return s}
+  if(/^[0-9A-F]{6}/i.test(t.color||"")){const c=document.createElement("i");c.className="sw";c.style.background="#"+t.color.slice(0,6);s.append(c)}
+  s.append(t.type+(t.brand?" "+t.brand:"")+(t.remain>0?", "+t.remain+"%":""));return s;
+}
+// Bambu Lab's filaments and colours, from the "Hex Code Table" on its product pages, never from the files in Bambu Studio. For others: "Other".
+const FILS={"PLA Basic":"FFFFFF Jade White|F7E6DE Beige|E4BD68 Gold|A6A9AA Silver|8E9089 Gray|847D48 Bronze|9D432C Brown|6F5034 Cocoa Brown|9D2235 Maroon Red|C12E1F Red|EC008C Magenta|F55A74 Pink|F5547C Hot Pink|FF6A13 Orange|FF9016 Pumpkin Orange|FEC600 Sunflower Yellow|F4EE2A Yellow|BECF00 Bright Green|00AE42 Bambu Green|3F8E43 Mistletoe Green|00B1B7 Turquoise|0086D6 Cyan|0A2989 Blue|0056B8 Cobalt Blue|5E43B7 Purple|482960 Indigo Purple|5B6579 Blue Gray|D1D3D5 Light Gray|545454 Dark Gray|000000 Black",
+ "PLA Matte":"FFFFFF Ivory White|CBC6B8 Bone White|E8DBB7 Desert Tan|D3B7A7 Latte Brown|AE835B Caramel|B15533 Terracotta|AE96D4 Lilac Purple|E8AFCF Sakura Pink|F99963 Mandarin Orange|F7D959 Lemon Yellow|950051 Plum|DE4343 Scarlet Red|BB3D43 Dark Red|7D6556 Dark Brown|4D3324 Dark Chocolate|68724D Dark Green|61C680 Grass Green|C2E189 Apple Green|A3D8E1 Ice Blue|56B7E6 Sky Blue|0078BF Marine Blue|042F56 Dark Blue|9B9EA0 Ash Gray|757575 Nardo Gray|000000 Charcoal",
+ "PLA Silk+":"F4A925 Gold|C8C8C8 Silver|5F6367 Titan Gray|008BDA Blue|8671CB Purple|D02727 Candy Red|018814 Candy Green|BA9594 Rose Gold|A8C6EE Baby Blue|F7ADA6 Pink|96DCB9 Mint|F3CFB2 Champagne|FFFFFF White",
+ "PLA Translucent":"B50011 Red|F5B6CD Cherry Pink|F74E02 Orange|F5DBAB Mellow Yellow|96D8AF Light Jade|B8CDE9 Ice Blue|0047BB Blue|009FA1 Teal|8344B0 Purple|B8ACD6 Lavender",
+ "PLA Sparkle":"CEA629 Classic Gold Sparkle|8E9089 Slate Gray Sparkle|792B36 Crimson Red Sparkle|483D8B Royal Purple Sparkle|3F5443 Alpine Green Sparkle|2D2B28 Onyx Black Sparkle",
+ "PLA Galaxy":"3B665E Green|424379 Nebulae|594177 Purple",
+ "PLA Wood":"4F3F24 Black Walnut|4C241C Rosewood|995F11 Clay Brown|918669 Classic Birch|D6CCA3 White Oak|C98935 Ochre Yellow",
+ "PLA-CF":"951E23 Burgundy Red|5C9748 Matcha Green|6E88BC Jeans Blue|2842AD Royal Blue|69398E Iris Purple|4D5054 Lava Gray|000000 Black",
+ "PETG HF":"FFD00B Yellow|F75403 Orange|00AE42 Green|EB3A3A Red|002E96 Blue|000000 Black|FFFFFF White|F9DFB9 Cream|6EE53C Lime Green|39541A Forest Green|1F79E5 Lake Blue|875718 Peanut Brown|ADB1B2 Gray|515151 Dark Gray",
+ "PETG Translucent":"8E8E8E Gray|61B0FF Light Blue|748C45 Olive|C9A381 Brown|77EDD7 Teal|FF911A Orange|D6ABFF Purple|F9C1BD Pink",
+ "TPU for AMS":"ED0000 Red|F9EF41 Yellow|5898DD Blue|90FF1A Neon Green|FFFFFF White|939393 Gray|000000 Black",
+ "TPU 95A HF":"FFFFFF White|F3E600 Yellow|0072CE Blue|C8102E Red|898D8D Gray|101820 Black",
+ "ABS":"789D4A Olive|FFC72C Tangerine Yellow|489FDF Azure|0C2340 Navy Blue|FFFFFF White|87909A Silver|D32941 Red|FF6A13 Orange|00AE42 Bambu Green|0A2CA5 Blue|AF1685 Purple|000000 Black"};
+const filCols=k=>(FILS[k]||"").split("|").filter(Boolean).map(x=>[x.slice(0,6),x.slice(7)]);
+// What the printer reports is only a type and a colour. links: [reported type, colour, real type, colour].
+let links=[],onReel=null,oneSpool=false;      // onReel: with no AMS, the reel someone put on. It stays on, whatever color the printer reports
+const stays=t=>oneSpool&&onReel&&t&&t.type&&t.type.split(/[ +]/)[0].toUpperCase()===onReel.type.split(/[ +]/)[0].toUpperCase();
+const hex6=x=>(x||"").replace("#","").slice(0,6).toUpperCase();
+function real(t){if(stays(t))return{...t,type:onReel.type,color:onReel.color,brand:""};const l=t&&t.type&&links.find(l=>l[0]===t.type&&l[1]===hex6(t.color));return l?{...t,type:l[2],color:l[3],brand:""}:t}
+function filColor(t){const k=hex6(t.color),c=filCols(t.type).find(x=>x[0]===k);
+  return c?c[1]:/ /.test(t.type)&&FILS[t.type]||links.some(l=>l[2]===t.type&&l[3]===k)?"custom":colorName(t.color)}
+// "Gray" for 9B9EA0: people say the name, the printer only knows the number.
+function colorName(x){
+  if(!/^#?[0-9A-F]{6}/i.test(x||""))return"";
+  const n=parseInt(x.replace("#","").slice(0,6),16),r=n>>16,g=n>>8&255,b=n&255,a=Math.max(r,g,b),i=Math.min(r,g,b),l=(a+i)/510,d=a-i;
+  if(d<28||d/(a||1)<.14)return l<.17?"black":l>.9?"white":"gray";
+  if(l<.09)return"black";
+  let h=a===r?(g-b)/d:a===g?2+(b-r)/d:4+(r-g)/d;h=(h*60+360)%360;
+  if(h>=8&&h<45&&l<.42)return"brown";
+  if(h>=25&&h<50&&l>.68&&d<120)return"beige";
+  return h<12||h>=345?l>.72?"pink":"red":h<42?"orange":h<68?"yellow":h<165?"green":h<195?"cyan":h<245?"blue":h<290?"purple":"pink";
+}
+const weigh=g=>g>=1000?(g/1000).toFixed(2)+" kg":g>=100?Math.round(g)+" g":(+g).toFixed(1)+" g";
+function spoolName(t){const s=document.createElement("span");if(!t.type){s.textContent="Not recorded";return s}
+  const c=spool({type:t.type,color:(t.color||"").replace("#","")}),n=filColor(t);if(n)c.append(" "+n);return c}
+const spoolOn=t=>{const r=real(t);return r===t?spool(t):spoolName(r)};
+let usedKey=null,usedList=[],touched=false;      // touched: type or color was changed, not only the weight
+// Corrects a counter, or one print if o has its "end" and "name".
+function askFil(o,title,text){
+  usedKey=o;touched=false;$("filttl").textContent=title;$("usedwhat").textContent=text;$("fildmsg").textContent="";
+  $("ustart").hidden=o.used===undefined;$("ugrams").value=o.start||"";pickSize("usize",o.size);leftNow();
+  $("utype").value=o.type||"PLA";$("ucolor").value="#"+(o.color||"808080").toLowerCase();
+  const q=$("uquick");q.textContent="";
+  const had=new Set([o.type+o.color]);for(const t of[...(usedBoth[0]||[]).filter(t=>t.reel),...usedList])if(t.type&&t.color&&!had.has(t.type+t.color)&&q.children.length<6){had.add(t.type+t.color);const e=document.createElement("button");e.type="button";e.append(spoolName(t));e.onclick=()=>{touched=true;$("utype").value=t.type;$("ucolor").value="#"+t.color.toLowerCase();filSync();leftNow()};q.append(e)}
+  $("ukindbox").hidden=!o.reel;$("ukeepbox").hidden=true;$("ukindof").hidden=$("uquick").hidden=false;$("utype").required=true;$("ulinkbox").hidden=!!(o.reel||o.add||o.end||o.name||!o.type);$("ulink").checked=true;filSync();
+  $("fildlg").showModal();
+}
+// The two lists follow the type and the colour, which stay the ones that count.
+for(const k of[...Object.keys(FILS),""])$("ufam").add(new Option(k?"Bambu "+k:"Other",k));
+function filSync(){const k=$("utype").value.trim(),h=$("ucolor").value.slice(1).toUpperCase(),f=filCols(k).some(c=>c[0]===h)?k:"";filFam(f);if(f)$("ucol").value=h}
+function filFam(f){$("ufam").value=f;$("ucolbox").hidden=!f;$("uother").hidden=!!f;const s=$("ucol");s.textContent="";for(const[h,n]of filCols(f))s.add(new Option(n,h));$("usw").style.background=$("ucolor").value}
+function filPick(){touched=true;$("utype").value=$("ufam").value;$("ucolor").value="#"+$("ucol").value.toLowerCase();$("usw").style.background=$("ucolor").value;leftNow()}
+$("ufam").onchange=()=>{const f=$("ufam").value;filFam(f);if(f)filPick();else{touched=true;$("utype").value=$("utype").value.split(" ")[0];leftNow()}};
+$("ucol").onchange=filPick;
+let shelf=[];                           // reels that aren't on the printer, each with its own count
+function kindSync(){const v=usedKey&&usedKey.reel?$("ukind").value:"";$("ukindof").hidden=v.startsWith("r");$("uquick").hidden=v.startsWith("r");$("utype").required=!v.startsWith("r");if(v)$("ustart").hidden=v!=="new";
+  const o=v==="new"&&(usedBoth[0]||[]).find(t=>t.reel&&t.type===$("utype").value.trim()&&(t.color||"").toUpperCase()===$("ucolor").value.slice(1).toUpperCase());$("ukeepbox").hidden=!o;if(o)$("ukeepq").textContent="The hub counts \""+o.reel+"\" of this filament now"+(o.left_g!==undefined?", "+weigh(o.left_g||0)+" left":"")}
+$("ukind").onchange=kindSync;
+const reelName=t=>"\""+t.reel+"\", "+spoolName(t).textContent+(t.left_g!==undefined?", "+weigh(t.left_g||0)+" left":"");
+// What the start weight means for what is left now.
+function pickSize(id,g){const s=$(id);g=g||1000;if(![...s.options].some(o=>+o.value===g))s.add(new Option(weigh(g),g));s.value=g}
+function leftNow(){const k=usedKey||{},g=+$("ugrams").value,z=+$("usize").value,same=t=>t.type===$("utype").value.trim()&&(t.color||"").toUpperCase()===$("ucolor").value.slice(1).toUpperCase(),u=k.add?((usedBoth[0]||[]).find(same)||{}).grams||0:k.used||0;
+  kindSync();$("uleft").textContent="What was on the spool when this counter started, without the empty spool. "+(g>0?weigh(Math.max(0,g-u))+" left after "+(u?weigh(u):"0 g")+" used, "+Math.round(100*Math.max(0,g-u)/z)+"% of a full spool.":"Empty: not known.")}
+$("ugrams").oninput=$("usize").onchange=leftNow;$("utype").oninput=$("ucolor").oninput=()=>{touched=true;leftNow()};
+let rstKey=null;
+function askReset(t){rstKey={type:t.type,color:t.color};$("rstttl").textContent="Reset "+spoolName(t).textContent;$("rstg").value="";pickSize("rstsize",t.size_g);$("rstmsg").textContent="";
+  for(const e of $("rstg").parentNode.parentNode.querySelectorAll("label,#rstq,#rstq+.dim"))e.hidden=!t.type;$("rstdlg").showModal()}
+$("rstq").onclick=e=>{if(e.target.value){$("rstg").value=e.target.value;pickSize("rstsize",+e.target.value)}};
+$("rstx").onclick=()=>$("rstdlg").close();
+$("rstform").onsubmit=async e=>{
+  e.preventDefault();const b=e.submitter||$("rstform").querySelector(".main"),m=$("rstmsg");b.disabled=true;
+  try{await api("filament",{...rstKey,reset:true,start_g:+$("rstg").value||0,size_g:+$("rstsize").value});$("rstdlg").close();await hist()}catch(x){m.textContent=x.message}
+  b.disabled=false;
+};
+// Two views of the same prints: since each counter's reset, or the whole log. Remembered in this browser.
+let whole=false,usedBoth=[null];try{whole=localStorage.getItem("br.whole")==="1"}catch(e){}
+function drawUsed(since,all){
+  usedBoth=[since,all||since];const list=whole?usedBoth[1]:since;
+  $("used").hidden=!list;usedList=usedBoth[1]||[];if(!list)return;
+  $("usince").setAttribute("aria-pressed",!whole);$("uwhole").setAttribute("aria-pressed",whole);$("uzero").hidden=$("uadd").hidden=whole;
+  const u=$("usedlist");u.textContent="";
+  for(const t of[...list].sort((a,b)=>b.grams-a.grams)){
+    const li=document.createElement("li"),g=document.createElement("b"),n=document.createElement("span"),b=(k,f)=>{const e=document.createElement("button");e.type="button";e.textContent=k;e.onclick=f;e.setAttribute("aria-label",k+" "+spoolName(t).textContent);return e};
+    g.textContent=t.grams?weigh(t.grams):"0 g";n.className="dim";n.textContent=(!whole&&t.reel?"Reel \""+t.reel+"\", ":"")+t.prints+(t.prints===1?" print":" prints")+(t.since?" since "+new Date(t.since+"T12:00").toLocaleDateString([],{month:"short",day:"numeric"}):"");
+    li.append(spoolName(t),g,n,b("Change",()=>askFil({type:t.type,color:t.color,...(whole?{whole:true}:t.type?{used:t.grams,start:t.start_g||0,size:t.size_g||1000}:{})},spoolName(t).textContent,!t.prints?"No prints counted yet.":(t.type?"Type and color: corrects all "+t.prints+" prints counted here, in the print log too.":"These prints are from before the hub noted the filament. Fills in all "+t.prints+" of them, in the print log too.")+" For a single print, click its filament in the print log.")));
+    if(!whole)li.append(b("Reset",()=>askReset(t)));
+    if(!whole&&t.start_g){const d=document.createElement("div"),s=document.createElement("span"),p=document.createElement("progress");d.className="left";
+      const full=Math.max(t.size_g||1000,t.start_g),pc=100*t.left_g/full,k=document.createElement("div"),at=document.createElement("i"),ref=document.createElement("span");k.className="gauge";ref.className="dim ref";at.style.left=100*t.start_g/full+"%";ref.textContent="Reset at "+weigh(t.start_g)+(t.start_g>=full?", a full spool":", "+Math.round(100*t.start_g/full)+"%");at.title=ref.textContent;const big=document.createElement("b");big.textContent=(pc>0&&pc<1?"<1":Math.round(pc))+"%";s.append(big," left, "+(t.left_g?weigh(t.left_g):"0 g")+" of "+weigh(full));if(pc<10)s.className="low";p.className=s.className;p.max=full;p.value=t.left_g;p.setAttribute("aria-label","Left on the spool");k.append(p,at);d.append(s,k,ref);li.append(d)}
+    else if(!whole&&t.type){const d=document.createElement("div"),e=document.createElement("button");d.className="left";e.type="button";e.className="lnk";e.textContent="Enter start weight to see what is left";
+      e.onclick=()=>{li.querySelector("button").click();$("ugrams").focus()};d.append(e);li.append(d)}
+    u.append(li)}
+  const sh=$("shelf");sh.textContent="";$("shelfbox").hidden=whole||!shelf.length;
+  for(const t of[...shelf].sort((a,b)=>b.id-a.id)){const li=document.createElement("li"),g=document.createElement("b"),n=document.createElement("span"),b=(k,f)=>{const e=document.createElement("button");e.type="button";e.textContent=k;e.setAttribute("aria-label",k+" "+t.reel);e.onclick=f;return e};
+    g.textContent=t.left_g!==undefined?weigh(t.left_g||0):weigh(t.grams||0);n.className="dim";n.textContent="Reel \""+t.reel+"\", "+(t.left_g!==undefined?"left of "+weigh(t.size_g)+", ":"used, ")+t.prints+(t.prints===1?" print":" prints");
+    const on=b("Use",()=>{if(confirm("Is \""+t.reel+"\" on the printer now? The next prints count for it."))useSend({type:onPrinter.type,color:hex6(onPrinter.color),pick:t.id})});on.disabled=!onPrinter||printing;
+    li.append(spoolName(t),g,n,on,b("Remove",()=>{if(confirm("Remove \""+t.reel+"\" from the shelf? Its prints stay in the log."))useSend({remove_reel:t.id})}));sh.append(li)}
+  if(!list.length)u.textContent=!whole&&usedList.length?"Nothing since the last reset":"Nothing yet";
+  $("uzero").disabled=!list.length;
+}
+for(const w of[false,true])$(w?"uwhole":"usince").onclick=()=>{whole=w;try{localStorage.setItem("br.whole",w?"1":"0")}catch(e){}$("usedmsg").textContent="";drawUsed(...usedBoth)};
+async function useSend(o){
+  const m=$("usedmsg");m.className="msg";m.textContent="";
+  try{await api("filament",o);m.className="msg good";m.textContent="Saved.";await hist()}catch(e){m.textContent=e.message}
+}
+$("usedform").onsubmit=async e=>{
+  e.preventDefault();const b=e.submitter||$("usedform").querySelector(".main"),m=$("fildmsg");b.disabled=true;m.className="msg dim";m.textContent="Saving...";
+  try{
+    if(usedKey.reel&&$("ukind").value.startsWith("r")){await api("filament",{type:usedKey.from.type,color:hex6(usedKey.from.color),pick:+$("ukind").value.slice(1)});$("fildlg").close();await hist();$("usedmsg").className="msg good";$("usedmsg").textContent="Saved.";b.disabled=false;return}
+    if(usedKey.reel){const nw=$("ukind").value==="new",g=+$("ugrams").value||0;if(nw&&!g)throw Error("Enter how much filament is on it, in grams");
+      await api("filament",{type:usedKey.from.type,color:hex6(usedKey.from.color),to_type:$("utype").value.trim(),to_color:$("ucolor").value.slice(1),...(nw?{new_reel:true,keep:!$("ukeepbox").hidden&&!!$("ukeep").value,start_g:g,size_g:+$("usize").value}:{load:true})});
+      $("fildlg").close();await hist();$("unew").hidden=true;const t=(usedBoth[0]||[]).find(t=>t.type===$("utype").value.trim()&&t.color===$("ucolor").value.slice(1).toUpperCase()),u=$("usedmsg");u.className="msg good";u.textContent=nw&&t&&t.reel?"This reel is \""+t.reel+"\". Write it on the reel.":"Saved.";b.disabled=false;return}
+    if(usedKey.add){const g=+$("ugrams").value||0;if(!g)throw Error("Enter the start weight in grams");await api("filament",{type:$("utype").value.trim(),color:$("ucolor").value.slice(1),start_g:g,size_g:+$("usize").value});$("fildlg").close();await hist();b.disabled=false;return}
+    const{used,start,size,...k}=usedKey,z=+$("usize").value,ty=$("utype").value.trim(),co=$("ucolor").value.slice(1).toUpperCase(),g=+$("ugrams").value||0;
+    const other=used===undefined||touched;
+    if(other){await api("filament",{...k,to_type:ty,to_color:co,...(!$("ulinkbox").hidden&&$("ulink").checked?{link:true}:{})});if(used!==undefined){usedKey.type=ty;usedKey.color=co;touched=false}}   // done, should the next step fail
+    if(used!==undefined&&(g!==start||g&&z!==size))await api("filament",{type:ty,color:other?co:k.color,start_g:g,size_g:z});
+    $("fildlg").close();await hist()}
+  catch(x){m.className="msg";m.textContent=x.message}
+  b.disabled=false;
+};
+// A start weight by hand for any filament, also before its first print.
+$("uadd").onclick=()=>{askFil({add:true,used:0,start:0},"Add a spool","Sets the start weight for this type and color. If it already has a counter, the counter goes on.");$("ugrams").value=1000;leftNow()};
+// One step for a new reel: what it is, how much is on it, and its counter from zero.
+let onPrinter=null,printing=false;
+$("ureel").onclick=()=>{if(!onPrinter){$("usedmsg").className="msg";$("usedmsg").textContent="The printer doesn't report a filament. Set one on the printer first.";return}
+  const r=real(onPrinter);askFil({reel:true,from:onPrinter,type:r.type,color:hex6(r.color),used:0,start:0,size:1000},"The reel on the printer","The printer reports "+spool(onPrinter).textContent+" #"+hex6(onPrinter.color)+". What is it really?"+(printing?" A new reel, or one from the shelf, can go on when this print is done.":""));
+  const n=$("ukind");n.textContent="";n.add(new Option("A new reel","new"));for(const t of[...(usedBoth[0]||[]).filter(t=>t.reel),...shelf])n.add(new Option(reelName(t),"r"+t.id));n.add(new Option("Something else, without a reel","load"));
+  const inUse=(usedBoth[0]||[]).filter(t=>t.reel).map(t=>"r"+t.id);for(const o of n.options)o.disabled=printing&&o.value!=="load"&&!inUse.includes(o.value);$("ukeep").value="1";n.value=!printing?"new":inUse.length===1?inUse[0]:"load";$("ugrams").value=1000;leftNow()};
+$("ucancel").onclick=()=>$("fildlg").close();
+$("older").onclick=()=>{histMax+=30;hist()};
+$("uzero").onclick=()=>{if(confirm("Set all filament counters to zero and forget their start weights? The print log and All prints stay."))useSend({all:true})};
+// The spool the printer prints from. AMS: 4 slots per unit; an AMS HT has one, numbered from 128.
+function activeSpool(f){
+  f=f||{};const n=+(f.active===undefined||f.active===null?255:f.active),u=f.ams||[];let t;
+  if(n===254||!u.length)t=f.external;
+  else if(n<254)t=((u.find(x=>+x.id===(n>=128?n:n>>2))||{}).trays||[]).find(x=>+x.id===(n>=128?0:n%4));
+  return t&&t.type?t:null;
+}
+function draw(d){
+  const p=d.printer||{},l=d.link||{},h=d.hub||{},on=l.state==="online";linkNow=l.state||"";
+  // The hub was updated but this is the old page: fetch the new one, once.
+  if(h.version&&h.version!==PAGE&&!location.search.includes("v="+h.version)){location.replace("/?v="+h.version);return}
+  eyeDraw(d.name||p.model||"hub",!!d.name_hidden);
+  $("upsig").hidden=!h.signed;$("d-hist").hidden=$("d-set-card").hidden=h.slot===false;$("binpath").textContent=".pio/build/hub_"+(h.board||"xiao_s3")+"/firmware.bin";
+  if(l.state==="lan_off"&&view!=="lan")show("lan");
+  if(l.state!=="lan_off"&&view==="lan")show("dash");
+  link((LINKS[l.state]||l.state)+(on&&l.data_age_s>15?", last data "+l.data_age_s+" s ago":""),on?"ok":l.state==="connecting"?"wait":"err");
+  if(view==="lan")return;
+  const has=!!p.state,act=["RUNNING","PAUSE","PREPARE"].includes(p.state);
+  $("pct").textContent=has&&(act||p.state==="FINISH")?p.progress+"%":"";
+  $("stage").textContent=has?(act&&p.stage&&p.state!=="PAUSE"?p.stage:p.state==="PAUSE"&&p.stage_id>0?p.stage:STATES[p.state]||p.state):l.state==="unconfigured"?"Add your printer in Settings":"Waiting for printer data";
+  oneSpool=!((p.filament||{}).ams||[]).length;
+  const sp0=activeSpool(p.filament),n0=(p.hardware||{}).nozzle_diameter,t0=(p.temps||{}).nozzle;
+  $("matfil").textContent="";if(has&&sp0)$("matfil").append(spoolName(real(sp0)));
+  $("matnoz").textContent="";if(has&&n0){const w=document.createElement("i");w.textContent=" nozzle";w.style.fontStyle="normal";$("matnoz").append(n0+" mm",w)}
+  if(has&&t0!==undefined)$("matnoz").append((n0?", ":"")+Math.round(t0)+" °C");
+  pauseAt=p.pause?Date.now()-p.pause.seconds*1000:0;pauseMore=p.pause&&!p.pause.from_start;
+  if(p.pause){const t=document.createElement("span");t.className="ptime";t.style.color="var(--warn)";$("stage").append(" ",t);
+    $("pnote").textContent=(p.pause.count>1?"Pause "+p.pause.count+" of this print. ":"")+(d.controls&&d.controls.enabled&&p.developer_mode?"Press play to go on.":"Resume it on the printer.")}
+  pauseTick();
+  plateDraw(p);
+  $("job").textContent=$("job").dataset.tip=has?p.job||p.file||"":"";
+  lampOff=p.light==="off";ctlOn=!!(d.controls||{}).enabled;chkWatch(p,act);
+  $("prog").hidden=!act;readyDraw(p,on,has&&!act);$("low").hidden=$("ready").hidden;$("bar").value=p.progress||0;
+  const pf=(d.file&&d.file.job===p.job&&d.file)||{},pv=$("prev"),tv=topView&&pf.top,src=pf.preview?"/preview.png?n="+pf.preview+(tv?"&top=1":""):"";
+  if(pv.dataset.s!==src){pv.dataset.s=src;if(src)pv.src=src;else pv.removeAttribute("src")}
+  const showPrev=!!src&&(act||p.state==="FINISH"||!!p.plate),needCam=viewDraw(showPrev,!!pf.top);
+  $("prevnote").textContent=[pf.grams?pf.grams+" g":"",pf.estimate_s?span(pf.estimate_s):""].filter(Boolean).join(", ");
+  $("plate").hidden=!p.plate||!!p.pause;$("pause").hidden=!p.pause;
+  const f=$("facts");f.textContent="";
+  if(act)for(const x of[p.remaining_min?dur(p.remaining_min)+" left":"",p.remaining_min?"done about "+clock(-p.remaining_min*60):"",p.layers?"layer "+p.layer+" of "+p.layers:"",p.state==="PREPARE"&&p.prepare_pct<100?"file "+p.prepare_pct+"% loaded":""])
+    if(x){const s=document.createElement("span");s.textContent=x;f.append(s)}
+  cam(d.webcam||{},act,needCam);ctl(d.controls||{},p,on,act);
+  const nn=(p.notices||[]).filter(c=>c!=="0500-0500-0001-0007");   // that one is a refused command: shown under the buttons
+  if(nn.length){noteAt=Date.now();$("note").textContent="Software notice: Bambu Studio, or another program connected to the printer, may not match the printer's firmware. It isn't a fault with the printer or the print. Code "+nn.join(", ")+"."}
+  const noted=Date.now()-noteAt<=60000;$("note").hidden=!noted;
+  const es=p.errors||[];$("errs").hidden=!es.length;$("errlist").textContent="";
+  const fl=new Map();                                  // the printer often reports one problem under two codes
+  for(const f of p.faults||es.map(c=>({code:c,text:""})))fl.set(f.text,[...(fl.get(f.text)||[]),f.code]);
+  for(const[t,c]of fl){const li=document.createElement("li"),s=document.createElement("span"),k=document.createElement("span");s.textContent=t;k.textContent=c.join(", ");k.className="dim";
+    li.className="fault";li.append(s,k);$("errlist").append(li)}
+  const t=p.temps||{},n=p.fans||{},s=p.speed||{},w=p.hardware||{},c=p.camera||{},fi=p.filament||{},x=fi.external;
+  rows("temps",[["Nozzle",deg(t.nozzle,t.nozzle_target)],["Bed",deg(t.bed,t.bed_target)],["Chamber",deg(t.chamber)]]);
+  sum("temps",t.nozzle===undefined?"":"nozzle "+Math.round(t.nozzle)+", bed "+Math.round(t.bed||0));
+  const a1=/\bA1\b/.test(p.model||""),pc=v=>v===undefined?undefined:v+"%";
+  rows("fans",[["Part cooling",pc(n.part)],["Auxiliary",a1?undefined:pc(n.aux)],["Chamber",a1?undefined:pc(n.chamber)],["Heatbreak",pc(n.heatbreak)],["Speed",s.name?s.name+", "+s.percent+"%":undefined]]);
+  sum("fans",[n.part===undefined?"":"part "+n.part+"%",act?s.name:""].filter(Boolean).join(", "));
+  const fr=[],now=activeSpool(p.filament),kn=now&&(stays(now)||links.some(l=>l[0]===now.type&&l[1]===hex6(now.color))||usedList.some(u=>u.type===now.type&&u.color===hex6(now.color)));
+  onPrinter=on?now:null;printing=act;$("unew").hidden=!on||!now||kn||!usedBoth.length||!usedBoth[0];if(!$("unew").hidden)$("unew").textContent=oneSpool&&onReel?"The printer reports "+now.type+", but the reel \""+onReel.reel+"\" is "+onReel.type+". Which one is on? Press New reel.":"The hub hasn't seen this type and color before. Which filament is it? Press New reel.";
+  for(const u of fi.ams||[]){(u.trays||[]).forEach((q,i)=>fr.push([+u.id>=128?"AMS HT"+(+u.id>128?" "+(+u.id-127):""):"AMS "+(+u.id+1)+", slot "+(i+1),spoolOn(q)]))}
+  if(x)fr.push(["External spool",spoolOn(x)],["Nozzle range",x.temp_max?x.temp_min+" to "+x.temp_max+" °C":undefined],["Flow K",x.k?(+x.k).toFixed(3):undefined]);
+  if(x&&stays(x))fr.splice(1,0,[act?"This print counts on":"Reel on the printer","\""+onReel.reel+"\""]);
+  rows("fil",fr);
+  const sp=(fi.ams||[]).flatMap(u=>u.trays||[]).concat(x||[]).filter(q=>q&&q.type);
+  sum("fil",sp.length>1?sp.length+" spools":"");if(sp.length===1)$("s-fil").append(spoolOn(sp[0]));
+  const md=v=>v===undefined?"Not known yet":v?"On":"Off";
+  rows("hw",[["Model",p.model],["LAN Only mode",md(p.lan_only)],["Developer Mode",md(p.developer_mode)],["Nozzle",w.nozzle_diameter?w.nozzle_diameter+" mm, "+String(w.nozzle_type||"").replace(/_/g," "):undefined],["Wi-Fi signal",p.wifi_dbm?p.wifi_dbm+" dBm":undefined],
+   ["Light",onoff(p.light)],["Storage card",w.storage===undefined?undefined:w.storage?"Present":"Missing"],["Filament switch",w.filament_switch],["Plate detection",onoff(w.plate_detection)],
+   ["Camera recording",onoff(c.recording)],["Timelapse",onoff(c.timelapse)],...(p.modules||[]).map(m=>["Firmware: "+m.name,m.sw])]);
+  const lanOff=p.lan_only===false;sum("hw",lanOff?"LAN Only is off":noted?"software notice":p.wifi_dbm?p.wifi_dbm+" dBm":"",noted||lanOff);
+  sum("hub",(h.version||"")+", up "+up(h.uptime_s||0));
+  rows("hub",[["Version",h.version],["Board",h.board],["Screen",h.screen],["Running for",up(h.uptime_s||0)],["Wi-Fi signal",h.wifi_dbm+" dBm"],["Messages",l.messages],["Printer connects",l.connects],["Free memory",Math.round(h.heap_free/1024)+" KB"],["Lowest free memory",Math.round(h.heap_low/1024)+" KB"],["Largest free block",Math.round(h.heap_block/1024)+" KB"],["Free PSRAM",Math.round(h.psram_free/1024)+" KB"],["Damaged pictures",(d.webcam||{}).damaged],["Camera viewers dropped",(d.webcam||{}).dropped]]);
+  const ev=$("events");ev.textContent="";
+  for(const e of(d.events||[]).slice(0,10)){const li=document.createElement("li"),a=document.createElement("time"),b=document.createElement("span");a.textContent=clock(e.age_s);b.textContent=e.text;li.append(a,b);ev.append(li)}
+  if(!ev.children.length)ev.textContent="Nothing yet";
+  sum("events",(d.events||[]).length?d.events[0].text:"");
+}
+// The frame: one picture big, the other small on top of it if "Picture in picture" is ticked.
+// Remembered in this browser. Returns whether the camera's picture is shown at all.
+let vw={big:"cam",pip:true,corner:"tl",mono:false,cam:3},topView=false,hasPrev=false,hasTop=false;
+try{const v=JSON.parse(localStorage.getItem("br.view"));if(v&&["cam","prev"].includes(v.big)&&["tl","tr","bl","br"].includes(v.corner))vw={big:v.big,pip:!!v.pip,corner:v.corner,mono:!!v.mono,cam:+v.cam||3}}catch(e){}
+let camAll=[],camAllAt=0;             // the cameras this hub knows: {cam,name,error,fps}
+let vidOpen=true;try{vidOpen=localStorage.getItem("br.vid")!=="0"}catch(e){}
+function monoDraw(){const n=document.documentElement.classList.contains("amb")?"Amber":"Green";
+  $("view").classList.toggle("mono",vw.mono);tip("mmono","Picture options","Picture: camera or preview, "+n.toLowerCase()+" or full color, and more")}
+function viewDraw(prev,top){
+  if(prev!==undefined){hasPrev=prev;hasTop=top}
+  const big=vw.big==="prev"&&hasPrev?"prev":"cam",pip=vw.pip&&hasPrev,E={cam:$("camimg"),prev:$("prev")};
+  for(const k in E){const e=E[k],b=k===big;if(e.classList.contains("drag"))continue;
+    const c=b?"big":"small "+vw.corner;if(e.className!==c)e.className=c;
+    e.hidden=!b&&!pip;if(b){e.tabIndex=0;delete e.dataset.tip}else{e.tabIndex=0;e.dataset.tip="Click to swap the pictures, drag to another corner"}}
+  $("view").classList.toggle("more",hasPrev||camAll.length>1);
+  $("vidbar").dataset.tip=(hasPrev||camAll.length>1?"Click the picture for the next one. ":"")+"Right-click it, or hold it on a phone, for more.";
+  monoDraw();
+  return vidOpen&&(big==="cam"||pip);
+}
+// The video roll-up. Closed, the hub takes no pictures from the printer for this page.
+function vidShow(){$("vid").hidden=!vidOpen;$("vidbar").setAttribute("aria-expanded",vidOpen);$("vidsum").textContent=vidOpen?"":"off"}
+$("vidbar").onclick=()=>{vidOpen=!vidOpen;try{localStorage.setItem("br.vid",vidOpen?"1":"0")}catch(e){}vidShow();tick()};vidShow();
+function viewSet(o){Object.assign(vw,o);try{localStorage.setItem("br.view",JSON.stringify(vw))}catch(e){}viewDraw();tick()}
+const swap=()=>viewSet({big:vw.big==="prev"&&hasPrev?"cam":"prev"}),flip=()=>{if(hasTop){topView=!topView;viewDraw();tick()}};
+// Which camera the frame shows. The list comes from the hub; idle=1 doesn't wake the cameras that aren't shown.
+async function camAsk(){camAllAt=Date.now();try{camAll=(await api("cams?idle=1")).cams||[]}catch(e){return}
+  if(camAll.length&&!camAll.some(c=>c.cam===vw.cam))camSet(camAll[0].cam);viewDraw()}
+const camNow=()=>camAll.find(c=>c.cam===vw.cam)||{};
+function camSet(n){if(n===vw.cam)return;camStop();vw.cam=n;camRetry=shotAt=0;shotBusy=false;camGot=false;camFrom=camOld=camOldTry=0;$("camerr").textContent="";
+  const v=$("camimg");v.getContext("2d").clearRect(0,0,v.width,v.height);camAllAt=0}   // never one camera's picture under another's name
+// A click on the big picture: each camera in turn, then the preview, and round again.
+function nextPic(){
+  const l=camAll.length?camAll.map(c=>c.cam):[vw.cam],i=l.indexOf(vw.cam);
+  if(vw.big==="prev"&&hasPrev){camSet(l[0]);return viewSet({big:"cam"})}
+  if(i+1<l.length){camSet(l[i+1]);return viewSet({big:"cam"})}
+  if(hasPrev)return viewSet({big:"prev"});
+  if(l.length>1){camSet(l[0]);viewSet({big:"cam"})}
+}
+// The menu of the pictures: a right click, a finger held on them, or the gear.
+let vmGone=0,vmArm=false;                // armed by a press that began on the menu: lifting the finger that opened it picks nothing
+function vmShut(back){const m=$("vmenu");if(m.hidden)return;m.hidden=true;vmGone=Date.now();if(back)$("view").querySelector(".big").focus({preventScroll:true})}
+function vmOpen(x,y,up){
+  const m=$("vmenu"),am=document.documentElement.classList.contains("amb"),isPrev=vw.big==="prev"&&hasPrev;m.textContent="";$("tip").hidden=true;vmArm=false;
+  const add=(name,on,fn,role)=>{const b=document.createElement("button"),i=document.createElement("i");b.type="button";b.setAttribute("role",role||"menuitem");
+    if(role)b.setAttribute("aria-checked",on);i.setAttribute("aria-hidden",true);i.textContent=role?on?"[x]":"[ ]":"";b.append(i,name);b.onclick=v=>{if(v.detail&&!vmArm)return;vmShut(true);fn()};m.append(b);return b};
+  const line=()=>m.append(document.createElement("hr")),R="menuitemradio",C="menuitemcheckbox";
+  for(const c of camAll.length?camAll:[{cam:vw.cam,name:"Camera"}])add(c.name,!isPrev&&c.cam===vw.cam,()=>{camSet(c.cam);viewSet({big:"cam"})},R);
+  if(hasPrev)add("Print preview",isPrev,()=>viewSet({big:"prev"}),R);
+  line();
+  add(am?"Amber picture":"Green picture",vw.mono,()=>viewSet({mono:!vw.mono}),C);
+  if(hasPrev)add("Picture in picture",vw.pip,()=>viewSet({pip:!vw.pip}),C);
+  if(hasPrev&&hasTop)add("Preview from the top",topView,flip,C);
+  line();
+  if(camNeed)add(camWord,false,camToggle);
+  const a=document.createElement("a");a.href="/capture?cam="+vw.cam;a.target="_blank";a.rel="noopener";a.setAttribute("role","menuitem");a.append(document.createElement("i"),"Open camera picture");a.onclick=v=>{if(v.detail&&!vmArm)v.preventDefault();else vmShut(true)};m.append(a);
+  m.hidden=false;m.style.left=Math.max(8,Math.min(x,innerWidth-m.offsetWidth-8))+"px";m.style.top=Math.max(8,Math.min(up?y-m.offsetHeight-6:y,innerHeight-m.offsetHeight-8))+"px";
+  (m.querySelector("[role=menuitemradio][aria-checked=true]")||m.firstChild).focus({preventScroll:true});
+}
+$("vmenu").onkeydown=v=>{const l=[...$("vmenu").querySelectorAll("button,a")],i=l.indexOf(document.activeElement);
+  const n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:-1}[v.key];
+  if(n!==undefined){v.preventDefault();l[(n+l.length)%l.length].focus()}else if(v.key==="Escape"||v.key==="Tab"){v.preventDefault();vmShut(true)}};
+$("vmenu").oncontextmenu=v=>v.preventDefault();
+document.addEventListener("pointerdown",v=>{if($("vmenu").contains(v.target))vmArm=true;else vmShut()},true);
+document.addEventListener("scroll",()=>vmShut(),{passive:true});addEventListener("resize",()=>vmShut());
+$("mmono").onclick=()=>{if(Date.now()-vmGone<400)return;const r=$("mmono").getBoundingClientRect();vmOpen(r.right,r.top,true)};
+for(const e of[$("camimg"),$("prev")]){
+  let d=null;
+  e.addEventListener("pointerdown",v=>{if(!e.classList.contains("small")||v.button)return;v.preventDefault();d={x:v.clientX,y:v.clientY,m:false};try{e.setPointerCapture(v.pointerId)}catch(x){}});
+  e.addEventListener("pointermove",v=>{if(!d)return;const x=v.clientX-d.x,y=v.clientY-d.y;if(!d.m&&Math.hypot(x,y)<7)return;d.m=true;$("tip").hidden=true;e.classList.add("drag");e.style.transform="translate("+x+"px,"+y+"px)"});
+  const end=v=>{if(!d)return;const m=d.m;d=null;const b=e.getBoundingClientRect(),w=$("view").getBoundingClientRect();e.classList.remove("drag");e.style.transform="";
+    if(v.type!=="pointerup")return;
+    if(!m)return swap();
+    viewSet({corner:(b.top+b.height/2<w.top+w.height/2?"t":"b")+(b.left+b.width/2<w.left+w.width/2?"l":"r")})};
+  e.addEventListener("pointerup",end);e.addEventListener("pointercancel",end);
+  let was=0;e.addEventListener("pointerdown",()=>{was=e.classList.contains("big")},true);
+  e.addEventListener("click",()=>{if(was&&e.classList.contains("big")&&Date.now()-vmGone>400)nextPic();was=0});
+  // A right click opens the menu. On a phone: hold the big picture. An iPhone sends no right click for that, and Android
+  // does, so a finger is timed here for both.
+  let hold=0,from=[0,0],mouse=true;
+  const drop=()=>{clearTimeout(hold);hold=0};
+  e.addEventListener("pointerdown",v=>{mouse=v.pointerType==="mouse";drop();if(mouse||!e.classList.contains("big"))return;from=[v.clientX,v.clientY];hold=setTimeout(()=>{hold=0;was=0;vmOpen(...from)},550)});
+  e.addEventListener("pointermove",v=>{if(hold&&Math.hypot(v.clientX-from[0],v.clientY-from[1])>9)drop()});
+  for(const n of["pointerup","pointercancel"])e.addEventListener(n,drop);
+  e.addEventListener("contextmenu",v=>{v.preventDefault();if(!mouse)return;
+    const r=e.getBoundingClientRect(),key=!v.clientX&&!v.clientY;vmOpen(key?r.left+20:v.clientX,key?r.top+20:v.clientY)});
+  e.addEventListener("keydown",v=>{mouse=true;if(e.classList.contains("big")){if(v.key==="Enter"||v.key===" "){v.preventDefault();nextPic()}return}const c=vw.corner,k={ArrowUp:"t"+c[1],ArrowDown:"b"+c[1],ArrowLeft:c[0]+"l",ArrowRight:c[0]+"r"}[v.key];
+    if(k){v.preventDefault();viewSet({corner:k})}else if(v.key==="Enter"||v.key===" "){v.preventDefault();swap()}});
+}
+// Green only when it's safe to send a print. What the hub can't know is never shown as clean.
+let lastEnd=null,wasAct=false;
+function readyDraw(p,on,rest){
+  if(wasAct&&rest)histAt=Math.min(histAt,Date.now()-110000);       // read the log again soon: the print that just ended
+  wasAct=!rest;$("ready").hidden=!rest;if(!rest)return;
+  const err=(p.errors||[]).length>0,bad=!!p.plate,ok=!bad&&p.plate_clean===true;
+  const[c,t]=!on?["","Printer not connected"]:err?["halt","Not ready: printer error"]:bad?["wait","Not ready"]:ok?["go","Ready to print"]:["wait","Check the plate"];
+  $("ready").dataset.tip=!on?"The hub has no connection to the printer.":err?"The printer shows an error. It's listed at the top of this page.":bad?"The last print hasn't been marked as removed. Take it off, then press Plate is clean.":
+    ok?"The plate was marked clean, nothing has printed since, and the printer is connected without errors.":p.plate_seen==="empty"?"The camera sees nothing on the plate, but it can miss gold, yellow or tan prints and the front right corner. Take a look, then press Plate is clean.":"The hub can't tell if the plate is empty, for example after a restart. Take a look, then press Plate is clean.";
+  $("ready").className=c;if($("readytxt").textContent!==t)$("readytxt").textContent=t;
+  $("platetxt").textContent=!on?"":bad?(p.plate_cam||{}).sees==="print"?"Camera sees a print":"Plate not clean":ok?"Plate clean":(p.plate_seen==="empty"?"Camera sees an empty plate. ":"")+(lampOff?"Turn on the light and take a look":p.plate_seen==="empty"?"Take a look":"");$("platebtn").hidden=!on||bad||ok;$("chkbtn").hidden=!on||!/A1 mini/.test(p.model||"");
+  $("lasttxt").textContent=lastEnd?"Last print "+lastEnd.how+" "+when(lastEnd.at):"";$("lasttxt").dataset.tip=lastEnd?lastEnd.name+", "+lastEnd.how+" after "+lastEnd.time:"";
+}
+function when(s){                      // "2026-12-23 21:53:10", the hub's local time
+  const d=new Date(s.replace(" ","T"));if(isNaN(d))return s;
+  const n=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),ago=Math.round((day(n)-day(d))/86400000);
+  const t=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  return ago===0?t:ago===1?"yesterday "+t:d.toLocaleDateString([],{month:"short",day:"numeric"})+", "+t;
+}
+$("platebtn").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await api("plate",{})}catch(x){if(x.status===401)return start();$("platetxt").textContent=x.message}b.disabled=false;tick()};
+// Short explanations while the mouse is over something on the preview, or after a tap on a phone.
+// Found by position, because a switched-off button doesn't report the mouse.
+function tipAt(x,y,el){
+  const t=$("tip");let hit=null;
+  if(el&&$("prevcard").contains(el)&&!el.closest(".over,#modes label"))for(const e of $("prevcard").querySelectorAll("[data-tip]")){
+    if(!e.dataset.tip||!e.offsetParent)continue;const r=e.getBoundingClientRect();if(x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom)hit=e}
+  t.hidden=!hit;if(!hit)return;
+  t.textContent=hit.dataset.tip;const r=hit.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
+  t.style.left=Math.max(8,Math.min(innerWidth-w-8,Math.min(x,r.right)-w/2))+"px";
+  t.style.top=(r.top-h-6>0?r.top-h-6:r.bottom+6)+"px";
+}
+document.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")tipAt(e.clientX,e.clientY,document.elementFromPoint(e.clientX,e.clientY))});
+document.addEventListener("click",e=>{const b=e.target.closest("button,select,a");if(e.pointerType==="mouse"||b)$("tip").hidden=true;else tipAt(e.clientX,e.clientY,e.target)});
+document.addEventListener("scroll",()=>$("tip").hidden=true,{passive:true});
+document.documentElement.addEventListener("pointerleave",()=>$("tip").hidden=true);
+// "Check plate now": asks first, the camera looks, and what it means is for the person to confirm.
+let chkStep="",chkFrom=0,chkDone=0,lampOff=false,ctlOn=false,chkDark=false;   // chkDark: the light was off when the look was asked for
+const LOOK_S=25;                      // the hub gives up after this (ASK_LIMIT_MS in plate_cam.cpp)
+function waitBar(){                   // seconds and a bar, so that a look doesn't seem stuck
+  const d=document.createElement("div"),p=document.createElement("progress"),t=document.createElement("span");
+  d.className="lookbar";d.t0=Date.now();p.max=LOOK_S;p.value=0;p.setAttribute("aria-label","Time spent looking");t.textContent="Looking: 0 s of up to "+LOOK_S+" s";d.append(p,t);return d;
+}
+setInterval(()=>{
+  for(const d of document.querySelectorAll(".lookbar")){const s=Math.floor((Date.now()-d.t0)/1000);d.firstChild.value=Math.min(s,LOOK_S);d.lastChild.textContent=s>LOOK_S?"Waiting for the answer: "+s+" s":"Looking: "+s+" s of up to "+LOOK_S+" s"}
+  if(chkStep==="busy"&&Date.now()-chkFrom>(LOOK_S+10)*1000)chkDraw(null,true);   // the hub went away
+},250);
+function chkShow(step,title,text,...btns){
+  chkStep=step;chkDone=Date.now();$("chkttl").textContent=title;$("chktxt").textContent=text;$("chkmsg").textContent="";const r=$("chkrow");r.textContent="";for(const w of $("chkdlg").querySelectorAll(".lookbar"))w.remove();
+  for(const[t,f,main]of btns){const b=document.createElement("button");b.type="button";b.textContent=t;if(main)b.className="main";b.onclick=f;r.append(b)}
+  if(!$("chkdlg").open)$("chkdlg").showModal();
+}
+const chkClose=["Close",()=>$("chkdlg").close()];
+async function chkSend(o,then){
+  for(const b of $("chkrow").children)b.disabled=true;
+  try{await api("plate",o);then()}catch(x){if(x.status===401){$("chkdlg").close();return start()}$("chkmsg").textContent=x.message;for(const b of $("chkrow").children)b.disabled=false}
+  tick();
+}
+const chkGo=()=>chkSend({look:true},()=>{chkFrom=Date.now();chkDark=lampOff;chkShow("busy","Checking the plate","The hub is looking with the printer's camera. Keep your hands out of the picture. The answer comes here.",["Cancel",chkClose[1]]);$("chkrow").before(waitBar())});
+const chkAsk=()=>chkShow("ask","Check the plate now?","The hub takes a look with the printer's camera. Take your hands out of the picture. "+(!lampOff?"":ctlOn?"The printer's light is off. It goes on for the look and off again. ":"The printer's light is off, and the hub may not switch it. Turn it on at the printer first. ")+"Nothing is marked until you confirm it.",["Check now",chkGo,1],["Cancel",chkClose[1]]);
+$("chkbtn").onclick=chkAsk;$("chkdlg").onclose=()=>chkStep="";
+// What the camera saw only counts for this moment: not after 2 minutes, and never after another print.
+const chkOld=()=>Date.now()-chkDone>120000;
+function chkWatch(p,act){
+  if(act&&chkStep==="busy")chkShow("over","The camera can't tell","The printer started to work.",chkClose);
+  else if(chkStep==="done"&&(act||chkOld())||act&&chkStep==="ask")$("chkdlg").close();
+  else chkDraw(p.plate_check);
+}
+function chkDraw(c,late){
+  if(chkStep!=="busy"||Date.now()-chkFrom<1000)return;
+  if(!late&&(!c&&Date.now()-chkFrom<4000||c&&c.checking))return;
+  const clean=t=>[t,()=>chkOld()?chkClose[1]():chkSend({force:true},chkClose[1]),t==="Plate is clean"],see=lampOff?" The light is off: turn it on to see the plate in the picture.":"",not=["Not clean",()=>chkSend({not_clean:true},chkClose[1])],again=["Look again",chkGo];
+  if(!c)chkShow("done","No answer","The hub has no result. Try again.",again,chkClose);
+  else if(c.sees==="empty")chkShow("done","The plate looks clean. Is it?","Take a look yourself too. The camera doesn't see the front right corner, about 3 x 7 cm and more after a tall print. It can also miss gold, yellow or tan prints, pieces under about 8 mm and the thin line at the left edge."+see,clean("Plate is clean"),not);
+  else if(c.sees==="print")chkShow("done","Are you sure the plate is clean?","I can see some leftovers. Take them off and look again. If the camera is wrong, confirm that it's clean."+see,again,not,clean("Yes, it's clean"));
+  else chkShow("done","The camera can't tell",(c.why?c.why+". ":"The plate may not be in its parking position, something is in the way, or the picture was too dark. ")+"Take a look yourself."+(see||(chkDark?" The light was off before this look: turn it on and look again.":"")),clean("Plate is clean"),not,again);
+  if(c&&c.info)$("chkmsg").textContent="Measured: "+c.info;
+}
+let plateKey="",plateHush="";        // plateHush: "Not yet" was pressed for this print
+async function plateClean(e,say,force){
+  e.target.disabled=true;
+  try{const r=await api("plate",force?{force:true}:{});if(!r.checking&&$("platepop").open)$("platepop").close()}catch(x){if(x.status===401){$("platepop").close();return start()}say.textContent=x.message}
+  e.target.disabled=false;tick();
+}
+function plateDraw(p){                // a popup once, and a strip that stays
+  const c=p.plate_cam||{},busy=!!c.checking,kept=!!c.kept&&!busy,k=p.plate?p.plate+p.state+(busy?"c":kept?"k":""):"",pop=$("platepop");
+  if(k===plateKey)return;
+  plateKey=k;if(!k)plateHush="";
+  if(!k&&pop.open)pop.close();
+  for(const e of[$("plate"),pop]){e.textContent="";if(!k)continue;
+    const b=document.createElement("b"),s=document.createElement("span"),r=document.createElement("div"),n=document.createElement("button");
+    b.textContent=busy?"Checking the plate":kept?"Something is still there":p.state==="FAILED"?"Stopped":"Finished";
+    s.textContent=busy?"The hub is looking with the printer's camera. Keep your hands out of the picture.":kept?"The camera still sees something on the plate. Take it off, or mark the plate clean anyway if the camera is wrong.": "You ain't finished until you clean your plate!";
+    n.textContent=kept?"It's clean anyway":"Plate is clean";n.disabled=busy;n.onclick=x=>plateClean(x,s,kept);r.append(n);
+    if(kept){const a=document.createElement("button");a.textContent="Look again";a.onclick=x=>plateClean(x,s);r.prepend(a)}
+    e.classList.toggle("fin",!kept&&p.state!=="FAILED");
+    if(e===pop){const l=document.createElement("button");l.textContent="Not yet";l.autofocus=true;l.onclick=()=>{plateHush=p.plate+p.state;pop.close()};r.append(l);b.id="platettl"}
+    e.append(b,s);if(busy)e.append(waitBar());e.append(r)}
+  if(k&&!busy&&!pop.open&&(kept||plateHush!==p.plate+p.state))pop.showModal();
+}
+let pauseAt=0,pauseMore=false;
+function pauseTick(){                 // the hub started late: "over", because it didn't see the start
+  if(!pauseAt)return;
+  const s=Math.max(0,Math.round((Date.now()-pauseAt)/1000)),h=Math.floor(s/3600),z=n=>String(n).padStart(2,"0");
+  const t=(pauseMore?"over ":"")+(h?h+":"+z(Math.floor(s%3600/60)):Math.floor(s/60))+":"+z(s%60);
+  for(const e of document.querySelectorAll(".ptime"))e.textContent=t;
+}
+setInterval(pauseTick,1000);
+let camPaused=false,camCtl=null,camRetry=0;
+// Until the first picture of a camera is there, the black screen says what it is waiting for.
+let camGot=false,camFrom=0,linkNow="",camOld=0,camOldTry=0;     // camOld: when the picture was taken that shows until a new one comes
+const ago=s=>s<90?s+" s":s<5400?Math.round(s/60)+" min":Math.round(s/3600)+" h";
+const camPut=m=>{const cv=$("camimg");if(cv.width!==m.width||cv.height!==m.height){cv.width=m.width;cv.height=m.height}cv.getContext("2d").drawImage(m,0,0);m.close()};
+// The hub keeps the printer's last picture: it is on the screen at once, while a new one takes seconds. True: it is new enough by itself.
+async function camLast(){
+  if(vw.cam!==3||camGot||camOld||Date.now()-camOldTry<2500)return false;
+  camOldTry=Date.now();
+  try{
+    const r=await fetch("/snap?cam=3",{signal:lim(8000)});if(!r.ok)return false;
+    const age=+r.headers.get("X-Age")||0,m=await createImageBitmap(await r.blob());
+    if(vw.cam!==3||camGot)return false;
+    camPut(m);camOld=Date.now()-age*1000;if(age>=30)camWait(vidOpen);return age<30;
+  }catch(e){return false}
+}
+function camWait(show,err){
+  const e=$("camwait");if(!camFrom)camFrom=Date.now();e.hidden=!show||camGot;if(e.hidden)return;
+  const t=Math.round((Date.now()-camFrom)/1000),n=t>4?" ("+t+" s)":"";
+  e.classList.toggle("old",!!camOld);
+  e.textContent=(camOld?"This picture is "+ago(Math.round((Date.now()-camOld)/1000))+" old. ":"")+(vw.cam===3&&linkNow!=="online"?linkNow==="connecting"||!linkNow?"Connecting to the printer. After a restart this takes about 20 seconds."+n:"No picture: "+(LINKS[linkNow]||"the printer isn't connected")+".":
+    t>20&&err?"No picture yet: "+err+". Trying again."+n:(camOld?"Getting a new one.":"Waiting for the camera's first picture.")+n);
+}
+function camStop(){if(camCtl){camCtl.abort();camCtl=null}}
+// Reads the video itself and draws a picture only once all of it has arrived.
+async function camRun(url,cv){
+  const ctl=camCtl=new AbortController(),dec=new TextDecoder("latin1");
+  let buf=new Uint8Array(0),next=null,busy=false,seen=Date.now();
+  const dog=setInterval(()=>{if(Date.now()-seen>65000)ctl.abort()},5000);        // the video went silent: a new line
+  const paint=async()=>{
+    busy=true;
+    while(next&&camCtl===ctl){
+      const b=next;next=null;
+      try{const m=await createImageBitmap(new Blob([b],{type:"image/jpeg"}));
+        if(camCtl===ctl){if(cv.width!==m.width||cv.height!==m.height){cv.width=m.width;cv.height=m.height}cv.getContext("2d").drawImage(m,0,0);if(cv===$("camimg")){camGot=true;$("camwait").hidden=true}}m.close()}catch(e){}
+    }
+    busy=false;
+  };
+  try{
+    const r=await fetch(url,{signal:ctl.signal});
+    if(!r.ok||!r.body)throw 0;
+    const rd=r.body.getReader();
+    for(;;){
+      const{done,value}=await rd.read();
+      if(done)break;
+      seen=Date.now();
+      const n=new Uint8Array(buf.length+value.length);n.set(buf);n.set(value,buf.length);buf=n;
+      for(;;){
+        const h=dec.decode(buf.subarray(0,300)),e=h.indexOf("\r\n\r\n"),len=e<0?null:/Content-Length: (\d+)/i.exec(h.slice(0,e));
+        if(e<0){if(buf.length>=300)throw 0;break}
+        if(!len||+len[1]>1e6)throw 0;
+        const end=e+4+ +len[1];
+        if(buf.length<end)break;
+        next=buf.slice(e+4,end);buf=buf.slice(end);
+        if(!busy)paint();
+      }
+    }
+  }catch(e){}
+  clearInterval(dog);ctl.abort();
+  if(camCtl===ctl){camCtl=null;camRetry=Date.now()+2000}
+}
+// Live video while printing. Otherwise a snapshot now and then: it saves Wi-Fi time that
+// Bambu Studio needs for sending files. "Live video" overrides that for 5 minutes.
+const LIVE_MS=300000;
+let camNeed=false,camWord="",camForce=0,shotAt=0,shotBusy=false,camIdle=false;
+async function camShot(){
+  shotBusy=true;shotAt=Date.now();const n=vw.cam;let got=false;
+  if(await camLast()&&n===vw.cam){camGot=true;$("camwait").hidden=true;shotAt=camOld;shotBusy=false;return}
+  try{
+    const r=await fetch("/capture?cam="+n,{signal:lim(65000)});   // one that hangs must not stop the next
+    if(r.ok&&n===vw.cam){const m=await createImageBitmap(await r.blob());
+      if(!camCtl&&n===vw.cam){camPut(m);got=camGot=true;$("camwait").hidden=true}}
+  }catch(e){}
+  if(n===vw.cam){shotBusy=false;if(!got)shotAt=Date.now()-27000}                  // none: again in 3 seconds, not in 30
+}
+function cam(w,act,need){
+  if(!document.hidden&&Date.now()-camAllAt>(vw.cam===3?60000:10000))camAsk();
+  const me=camNow(),nm=me.name||"";if(vw.cam!==3)w={fps:me.fps,error:me.error};
+  $("camimg").setAttribute("aria-label",vw.cam===3?"Live view from the printer's camera":"Live view from the camera "+nm);
+  const live=act||Date.now()<camForce,every=30;
+  camIdle=!act;if(camIdle)camPaused=false;
+  camNeed=need;
+  camWord=camIdle?(live?"Back to snapshots":"Live video"):camPaused?"Resume video":"Pause video";
+  $("vidsum").textContent=!vidOpen?"off":!need?"":[camAll.length>1?nm:"",live?w.fps?w.fps+" fps":"":"every "+every+" s",w.frame_bytes?Math.round(w.frame_bytes/1024)+" KB":""].filter(Boolean).join(", ");
+  $("camerr").textContent=camGot?w.error||"":"";camWait(need&&vidOpen,w.error);
+  if(document.hidden)return;
+  if(!need)return camStop();                          // only the preview is shown: leave the Wi-Fi to the printer
+  if(live){camLast();if(!camPaused&&!camCtl&&Date.now()>camRetry)camRun("/stream?cam="+vw.cam,$("camimg"))}
+  else{camStop();if(!shotBusy&&Date.now()-shotAt>=every*1000)camShot()}
+}
+function camToggle(){
+  if(camIdle)camForce=Date.now()<camForce?0:Date.now()+LIVE_MS;
+  else{camPaused=!camPaused;if(camPaused)camStop()}
+  camRetry=0;tick()}
+let histAt=0,histMax=15;
+function csv(t){                       // rows of cells; handles quotes
+  const out=[];let row=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const x=t[i];
+    if(q){if(x==='"'){if(t[i+1]==='"'){c+=x;i++}else q=false}else c+=x}
+    else if(x==='"')q=true;else if(x===","){row.push(c);c=""}
+    else if(x==="\n"){row.push(c);out.push(row);row=[];c=""}else if(x!=="\r")c+=x}
+  return out;
+}
+const span=s=>{const m=Math.round(s/60);return m>=60?Math.floor(m/60)+" h "+m%60+" min":m+" min"};
+const mam=(a,n,x)=>a===undefined||a===""?"-":Math.round(a)+" ("+Math.round(n)+" to "+Math.round(x)+")";
+// A card that is there but can't be used, such as a new one: asks once for each such card, and never formats by itself.
+let cardAsked="";try{cardAsked=localStorage.getItem("br.card")||""}catch(e){}
+function cardSaid(t){cardAsked=t;try{localStorage.setItem("br.card",t)}catch(e){}}
+function cardAsk(h){
+  const w=h.card_why||"";
+  if(h.card){if(cardAsked)cardSaid("");return}
+  if(view!=="dash"||h.formatting||!/^The card .* can't be used/.test(w)||w===cardAsked||document.querySelector("dialog[open]"))return;
+  $("cardtxt").textContent=w+".";$("cardno").onclick=()=>{cardSaid(w);$("carddlg").close()};$("carddlg").oncancel=()=>cardSaid(w);$("carddlg").showModal();
+}
+$("cardyes").onclick=()=>{$("carddlg").close();$("gear").onclick();$("d-set-card").open=true;$("d-set-card").scrollIntoView({block:"center"});$("cardform").password.focus()};
+function cardDraw(h){cardAsk(h);sum("set-card",h.formatting?"formatting":h.card?"in use":/^The card/.test(h.card_why||"")?"not usable":"no card",!h.card);$("cardnow").textContent=h.card?"In use, "+(h.free_mb/1024).toFixed(1)+" GB free.":(h.card_why||"No card found")+"."}
+$("cardform").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,m=f.querySelector(".msg"),b=f.querySelector("button"),say=(t,ok)=>{m.className=ok?"msg good":"msg";m.textContent=t};
+  if(!confirm("Erase everything on the microSD card, including the print log and the reel counts? This can't be undone."))return;
+  b.disabled=true;say("Formatting. This can take a minute. Don't unplug the hub.",1);
+  try{
+    await api("card",{format:true,password:f.password.value});f.password.value="";
+    for(let i=0;i<150;i++){await new Promise(r=>setTimeout(r,2000));let h;try{h=await api("history")}catch(x){continue}cardDraw(h);if(!h.formatting){say(h.format||"",h.card);break}}
+  }catch(x){say(x.message)}
+  b.disabled=false;
+});
+async function hist(){
+  histAt=Date.now();
+  let h;try{h=await api("history")}catch(e){return}
+  $("histnote").textContent=(h.card?(h.full?"The card is almost full. Samples are no longer saved.":"Saving to the microSD card, "+(h.free_mb/1024).toFixed(1)+" GB free."):(h.card_why||"No microSD card found")+". Prints aren't being saved. The hub can format a card for you: Settings, microSD card.")+(h.clock?"":" The hub's clock isn't set yet.")+(h.card?" Values are average (minimum to maximum) while printing.":"");
+  $("logfiles").hidden=!h.card;cardDraw(h);
+  links=h.links||[];onReel=h.on||null;shelf=h.shelf||[];drawUsed(h.filament,h.filament_total);
+  const fil=(l,w,edit)=>{const s=document.createElement("span");s.append(w?weigh(w):w===0?"0 g":l.length?"":"-");
+    for(const t of l.length||!edit?l:[{type:"",color:""}]){if(s.textContent&&s.textContent!=="-")s.append(", ");else s.textContent="";
+      if(!edit){s.append(spoolName(t));continue}
+      const b=document.createElement("button");b.type="button";b.className="lnk";b.dataset.tip="Correct this print's filament";b.append(t.type?spoolName(t):"set filament");
+      b.onclick=()=>askFil({type:t.type,color:(t.color||"").replace("#",""),...edit},edit.name||"Print",t.type?"What did this print really use?":"Which filament did this print use?");s.append(b)}
+    return s};
+  const list=[],c=h.current;
+  if(c){const t=k=>c[k]?mam(c[k][1],c[k][0],c[k][2]):"-";list.push(["Now",c.name+(c.partial?" (joined late)":""),"Running",span(c.duration_s),c.estimate_s?span(c.estimate_s):"-",fil(c.spools||[],c.grams),t("nozzle"),t("bed"),t("fan_part"),""])}
+  if(h.card)try{
+    const r=await fetch("/api/file?name=jobs.csv&tail="+(histMax>15?90000:16000));
+    if(r.ok){const all=csv(await r.text()),k=all.shift()||[],g=(x,n)=>x[k.indexOf(n)];
+      const le=all.filter(x=>x.length>k.indexOf("samples")&&/^\d{4}-/.test(g(x,"end")||"")&&!/^auto_cali/.test(g(x,"name"))).pop();
+      lastEnd=le?{at:g(le,"end"),name:g(le,"name"),time:span(+g(le,"duration_s")),how:g(le,"result")==="finished"?"finished":g(le,"result")==="stopped or failed"?"stopped":"ended"}:null;
+      for(const x of all.reverse().slice(0,histMax)){if(x.length<=k.indexOf("samples"))continue;
+        list.push([(g(x,"start")||"").slice(0,16)||"Unknown",g(x,"name")+(g(x,"partial")==="yes"?" (joined late)":""),g(x,"result"),span(+g(x,"duration_s")),g(x,"estimated_s")?span(+g(x,"estimated_s")):"-",fil((g(x,"filament_type")||"").split(";").filter(Boolean).map((y,i)=>({type:y,color:(g(x,"filament_color")||"").split(";")[i]})),parseFloat(g(x,"filament_g"))*(g(x,"result")==="finished"?1:g(x,"printing_s")==="0"?0:g(x,"progress")/100),k.includes("filament_type")&&!/^auto_cali/.test(g(x,"name"))&&(g(x,"end")||g(x,"name"))?{end:g(x,"end")||"",name:g(x,"name")||""}:null),
+          ...["nozzle","bed","fan_part"].map(n=>mam(g(x,n+"_avg"),g(x,n+"_min"),g(x,n+"_max"))),g(x,"samples")])}}
+  }catch(e){}
+  $("older").hidden=!h.card||list.length<histMax;
+  const last=list[0]&&list[0][2];sum("hist",!h.card?/^The card/.test(h.card_why||"")?"card not usable":"no card":h.full?"card full":last?(last==="Running"?"logging now":"last: "+last):"no prints yet",!h.card||h.full);
+  const b=$("jobrows");b.textContent="";$("jobs").hidden=!list.length;
+  const heads=[...document.querySelectorAll("#jobs th")].map(h=>h.textContent);
+  for(const x of list){const r=document.createElement("tr");
+    x.forEach((v,i)=>{if(i===9&&!v)v="-";const d=document.createElement("td");d.dataset.l=heads[i];if(i===1)d.className="nm";
+      if(i===9&&v!=="-"){const a=document.createElement("a");a.href="/api/file?name="+encodeURI(v);a.download="";a.textContent="CSV";a.style.color="var(--acc)";d.append(a)}else d.append(v);r.append(d)});
+    b.append(r)}
+}
+// CSV links: fetch the file here, so the page can say that it arrived or why it didn't.
+let fileBusy=false;
+function saveBlob(b,name){
+  const u=URL.createObjectURL(b),l=document.createElement("a");
+  l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+document.addEventListener("click",async e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="/api/file"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();if(fileBusy)return;
+  const n=$("filenote"),name=decodeURI(a.getAttribute("href").split("name=")[1]).split("/").pop();
+  fileBusy=true;n.hidden=false;n.textContent="Getting "+name+"...";
+  try{
+    const r=await fetch(a.href);
+    if(!r.ok){let m="";try{m=(await r.json()).error||""}catch(x){}throw Error(m||"The hub answered "+r.status)}
+    const b=await r.blob();saveBlob(b,name);
+    n.textContent="Saved "+name+" ("+(b.size<1024?b.size+" bytes":Math.round(b.size/1024)+" KB")+") to your browser's downloads, "+new Date().toLocaleTimeString()+".";
+  }catch(x){n.textContent="Couldn't get "+name+": "+(x instanceof TypeError?"the hub didn't answer":x.message)+"."}
+  fileBusy=false;
+});
+let noteAt=0;                      // the notice flickers: keep it up for a minute
+// The live picture of a board that is only a camera. Its own camera is number 1.
+let bigAt=0;
+async function wall(){
+  const go=()=>{if(!$("bigcam").hidden&&!camCtl&&Date.now()>camRetry)camRun("/stream?cam=1",$("bigimg"))};go();
+  if(Date.now()-bigAt<5000)return;
+  bigAt=Date.now();let c;
+  try{c=(await api("cams?idle=1")).cams.find(c=>c.cam===1)}catch(e){if(e.status===401)return start();link(e.message,"err");return}
+  link("");
+  if(view!=="wall")return;
+  if(!c)camStop();
+  $("bigcam").hidden=!c;$("bigname").textContent=c?c.name:"";$("bignote").textContent=c&&c.fps?c.fps+" fps":"";$("bigerr").textContent=c&&c.error||"";
+  $("wallnote").textContent=c?"":"No camera found on this board. Check the camera's connector with the power off, then start it again.";go();
+}
+// The first page after the login: the dashboard, or the live picture of a board that is only a camera.
+function home(){if(co){show("wall");link("");bigAt=0;tick()}else{show("dash");tick()}}
+// The controls bar. Whether it is open is remembered in this browser.
+let ctlOpen=false;try{ctlOpen=localStorage.getItem("br.ctl")==="1"}catch(e){}
+function ctlShow(){$("ctlin").hidden=!ctlOpen;$("ctlbar").setAttribute("aria-expanded",ctlOpen)}
+$("ctlbar").onclick=()=>{ctlOpen=!ctlOpen;if(!ctlOpen)movShow(false);try{localStorage.setItem("br.ctl",ctlOpen?"1":"0")}catch(e){}ctlShow()};ctlShow();
+let ctlErr="",ctlErrAt=0,patSet=0;
+function tip(id,name,more){const e=$(id);if(e.getAttribute("aria-label")!==name)e.setAttribute("aria-label",name);e.dataset.tip=more||name}
+
+function spdDraw(){const e=$("cspeed");$("spd").classList.toggle("off",e.disabled)}
+function ctl(c,p,on,act){
+  const box=c.enabled?$("cmove").parentNode:$("modes");if($("mmono").parentNode!==box)box.append($("mmono"));$("modes").hidden=c.enabled;
+  $("ctl").hidden=!c.enabled;if(!c.enabled){$("cmsg").textContent="";return}
+  const w=c.pending||!on,z=p.state==="PAUSE";
+  const why=!on?"the printer isn't connected":p.calibrating?"the printer is calibrating":!act?"nothing is printing":c.pending?"waiting for the printer":p.developer_mode===false?"needs Developer Mode on the printer":"";
+  tip("cpause",z?"Resume print":"Pause print",(z?"Resume":"Pause")+" the print"+(why?": "+why:p.asking?": the printer reports an error. Answer it on its screen":""));tip("cstop","Stop print","Stop the print"+(why?": "+why:". It asks first, and a stopped print can't be resumed."));
+  $("spd").dataset.tip="Print speed: "+((p.speed||{}).name||"not known")+(why?". To change it: "+why:". Click to change it.");$("cpause").dataset.a=z?"resume":"pause";
+  $("cstop").disabled=$("cspeed").disabled=w||!act||p.calibrating;$("cpause").disabled=w||!act||(p.calibrating&&!z)||!!p.asking;
+  $("cstop").dataset.job=p.job||p.file||"the current print";ctlJob=p.job||"";
+  tip("clight",p.light==="on"?"Light off":"Light on",p.light==="on"?"The printer's light is on. Click to turn it off.":"The printer's light is off. Click to turn it on.");$("clight").classList.toggle("lit",p.light==="on");$("clight").dataset.v=p.light==="on"?0:1;$("clight").disabled=w;
+  if(document.activeElement!==$("cspeed")||c.pending)$("cspeed").value=(p.speed||{}).level||2;
+  spdDraw();
+  const mv=c.move||{};$("cmove").disabled=!mv.on||!on||act;
+  tip("cmove","Move the axes","Move the axes"+(!mv.on?": off. Turn it on in Settings, under Controls":act?": not during a print":""));movDraw(mv,on);
+  patSet=c.pause_at||0;$("ctlsum").textContent=patSet?"Pause at layer "+patSet:"";
+  const pok=act&&!p.calibrating&&p.developer_mode!==false;
+  $("cpat").disabled=!on||(!patSet&&!pok);$("cpat").classList.toggle("set",!!patSet);
+  tip("cpat","Pause at a layer",patSet?"The print pauses at layer "+patSet+". Click to change or remove it.":why&&!pok?"Pause at a layer: "+why:"Pause the print at a layer you choose");
+  patInfo=[p.layer||0,p.layers||0];if($("patdlg").open)patText();
+  const own=ctlErr&&Date.now()-ctlErrAt<8000;
+  $("cmsg").textContent=own?ctlErr:c.pending?"Waiting for the printer...":c.text||(p.calibrating?"Calibrating. Pause and stop it on the printer's own screen.":p.developer_mode===false?"Developer Mode is off: only the light works from here.":"");
+  $("cmsg").className="msg"+(!own&&(c.ok||c.pending)?" good":!own&&!c.text&&(p.calibrating||p.developer_mode===false)?" dim":"");
+}
+let ctlJob="";                         // the print this page shows: a command is for no other one
+async function send(action,value,job=ctlJob){
+  ctlErr="";for(const i of["cpause","cstop","clight","cspeed"])$(i).disabled=true;spdDraw();
+  try{await api("control",{action,value,...(["pause","resume","stop"].includes(action)?{job}:{})})}catch(e){if(e.status===401)return start();ctlErr=e.message;ctlErrAt=Date.now()}
+  setTimeout(tick,300);
+}
+$("cpause").onclick=e=>send(e.currentTarget.dataset.a);
+$("cstop").onclick=e=>{const job=ctlJob;if(confirm("Stop "+e.currentTarget.dataset.job+"? A stopped print can't be resumed."))send("stop",undefined,job)};
+$("clight").onclick=e=>send("light",+e.currentTarget.dataset.v);
+// Moving the axes. The page only asks for places, in mm: the hub decides, and it only sends one move at a time.
+let movOpen=false,mov={},movStep=10,movSent=0,movErr="",movErrAt=0;
+const MV=[["Y+",1,1,"back",2,1],["Z+",2,1,"up",4,1],["X-",0,-1,"left",1,2],["X+",0,1,"right",3,2],["Y-",1,-1,"front",2,3],["Z-",2,-1,"down",4,3]],mvOk=(v,i)=>v>=(i===2?10:5)&&v<=175;
+for(const n of[0.1,1,10,50]){const b=document.createElement("button");b.type="button";b.textContent=n+" mm";b.setAttribute("aria-pressed",n===movStep);b.onclick=()=>{movStep=n;for(const x of $("movstep").querySelectorAll("[aria-pressed]"))x.setAttribute("aria-pressed",x===b);movDraw(mov,true)};$("movstep").append(b)}
+// The shape of the play button, pointing where it goes. The whole square takes the tap.
+const TRI={right:["M6 5L59 32L6 59z",25,37],left:["M58 5L5 32L58 59z",39,37],up:["M5 58L32 5L59 58z",32,49],down:["M5 6L32 59L59 6z",32,25]};
+for(const[t,i,d,w,x,y]of MV){const b=document.createElement("button"),k=TRI[{back:"up",front:"down"}[w]||w];b.type="button";b.className="tri";b.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="'+k[0]+'"/><text x="'+k[1]+'" y="'+k[2]+'">'+t+"</text></svg>";b.setAttribute("aria-label",t+", "+w);b.style.gridArea=y+"/"+x;b.onclick=()=>{const to=[...mov.at];to[i]=Math.round((to[i]+d*movStep)*10)/10;movGo(to)};$("movgo").append(b)}
+const movFree=()=>!!mov.known&&!mov.busy&&!(mov.wait||[]).length&&Date.now()>movSent;
+function movDraw(m,on){
+  mov=on?m:{};if(!movOpen)return;
+  if(!m.on)return movShow(false);
+  const w=mov.wait||[],a=mov.known&&mov.at,own=movErr&&Date.now()-movErrAt<8000;
+  const bad=own?movErr:mov.text&&!mov.ok?mov.text:"";
+  $("movtxt").textContent=!on?"The printer isn't connected.":bad?bad+".":w.length?w.join(". ")+".":mov.homing?"Homing, then up to 50 mm and to the middle. This takes about 40 seconds.":mov.busy?"Moving...":a?"X "+a[0]+", Y "+a[1]+", Z "+a[2]+" mm, as last sent. Tap the map to go there.":"Home first. Then the hub knows where the nozzle is.";
+  $("movtxt").className=bad?"bad":"";$("movhome").classList.toggle("main",!a);
+  $("movnoz").toggleAttribute("hidden",!a);$("movzl").toggleAttribute("hidden",!a);
+  if(a){$("movnoz").setAttribute("transform","translate("+a[0]+" "+(180-a[1])+")");$("movzl").setAttribute("transform","translate(0 "+(180-a[2])+")")}
+  const f=movFree();$("movmap").classList.toggle("off",!f);
+  MV.forEach(([t,i,d],n)=>$("movgo").children[n+1].disabled=!f||!mvOk(Math.round((a[i]+d*movStep)*10)/10,i));
+  $("movhome").disabled=!on||!!mov.busy||w.length>0||Date.now()<movSent;
+}
+async function movSend(o){
+  if(Date.now()<movSent)return;
+  movErr="";movSent=Date.now()+1500;movDraw(mov,true);   // no second tap before the hub has answered
+  try{await api("move",o)}catch(e){if(e.status===401){movShow(false);return start()}movErr=e.message;movErrAt=Date.now()}
+  movSent=0;tick();
+}
+const movGo=to=>{if(movFree()&&to.every(mvOk))movSend({from:mov.at,to})};
+$("movmap").onclick=e=>{if(!movFree())return;const r=$("movmap").getBoundingClientRect(),c=v=>Math.round(Math.max(5,Math.min(175,v)));movGo([c((e.clientX-r.left)/r.width*180),c(180-(e.clientY-r.top)/r.height*180),mov.at[2]])};
+$("movhome").onclick=()=>{if(confirm("The printer will move now: it homes, goes up to 50 mm and to the middle.\n\nIs the plate on the bed and empty, nothing in the way, and are all hands clear?"))movSend({home:true})};
+// It slides out under the video. Never open by itself: not after a reload, and not when the controls are opened again.
+function movShow(o){
+  movOpen=o;movErr="";$("movdlg").hidden=!o;document.body.classList.toggle("moving",o);$("cmove").setAttribute("aria-expanded",o);$("cmove").classList.toggle("lit",o);
+  if(o){movDraw(mov,true);$("ctl").scrollIntoView({block:"end"});tick()}
+}
+$("cmove").onclick=()=>movShow(!movOpen);
+// The popup for pausing at a layer.
+let patInfo=[0,0];
+function patText(){const[a,n]=patInfo;$("patwhat").textContent=(n?"This print has "+n+" layers"+(a?" and is on layer "+a:"")+". ":"")+"It pauses when the layer you enter starts, so a second or two of that layer may already be printed."}
+async function patSend(v){
+  const m=$("patmsg");m.className="msg dim";m.textContent="Saving...";
+  try{await api("control",{action:"pause_at",value:v});$("patdlg").close();tick()}catch(e){if(e.status===401){$("patdlg").close();return start()}m.className="msg";m.textContent=e.message}
+}
+$("cpat").onclick=()=>{$("patin").value=patSet||"";$("patmsg").textContent="";$("patoff").hidden=!patSet;$("patgo").textContent=patSet?"Change":"Set";patText();$("patdlg").showModal();$("patin").focus();$("patin").select()};
+$("patform").onsubmit=e=>{e.preventDefault();patSend(+$("patin").value)};
+$("patoff").onclick=()=>patSend(0);$("patx").onclick=()=>$("patdlg").close();
+$("cspeed").onchange=e=>{e.target.blur();send("speed",+e.target.value)};
+function flat(o,p,out){
+  if(o&&typeof o==="object"&&Object.keys(o).length)for(const k in o)flat(o[k],p?p+"."+k:k,out);
+  else out[p]=typeof o==="string"?o:JSON.stringify(o);
+  return out;
+}
+function drawRaw(){
+  const q=$("q").value.trim().toLowerCase(),b=$("raw"),now=Date.now(),fr=document.createDocumentFragment();
+  for(const k in raw){
+    if(q&&!(k+" "+raw[k]).toLowerCase().includes(q))continue;
+    const r=document.createElement("tr"),x=document.createElement("td"),y=document.createElement("td");
+    x.textContent=k;y.textContent=raw[k];if(now-(seen[k]||0)<6000)y.style.fontWeight="700";r.append(x,y);fr.append(r);
+  }
+  b.replaceChildren(fr);
+}
+async function tick(){
+  clearTimeout(timer);
+  let wait=2000;
+  if(view==="wall"&&!document.hidden)await wall();
+  if((view==="dash"||view==="lan")&&!document.hidden){
+    try{
+      const d=await api("state");if(view==="dash"||view==="lan")draw(d);
+      if(view==="dash"&&Date.now()-histAt>($("d-hist").open?30000:120000))hist();
+      if($("rawbox").open&&Date.now()-rawAt>3500){
+        const first=!rawAt,n=flat(await api("raw"),"",{});rawAt=Date.now();
+        for(const k in n)if(!first&&n[k]!==raw[k])seen[k]=rawAt;
+        raw=n;drawRaw();
+      }
+    }catch(e){if(e.status===401)return start();link(e.message,"err");wait=5000}
+  }
+  if(movOpen&&wait<3000)wait=700;
+  timer=setTimeout(tick,wait);
+}
+let camHost="";                          // the name this board would have as a camera; empty: it has none
+async function start(){
+  clearTimeout(timer);
+  let s;
+  try{s=await api("session")}catch(e){link(e.message,"err");timer=setTimeout(start,3000);return}
+  link("");
+  co=!!s.camera_only;document.body.classList.toggle("camonly",co);$("camttl").textContent=co?"Camera":"Hub camera";if(co)$("title").textContent="camera";
+  if(s.setup){camHost=s.camera_host||"";$("rolebox").hidden=!camHost;show("setup");nets()}
+  else if(!s.login)show("login");
+  else{home();api("clock",{epoch:Math.floor(Date.now()/1000),tz_min:-new Date().getTimezoneOffset()}).catch(()=>{})}
+}
+async function nets(n=0){
+  try{const r=await api("scan");if(r.scanning&&n<8)return setTimeout(()=>nets(n+1),2000);
+    $("nets").textContent="";for(const x of new Set(r.networks.map(w=>w.ssid)))if(x){const o=document.createElement("option");o.value=x;$("nets").append(o)}}catch(e){}
+}
+function form(id,path,done,make){
+  $(id).addEventListener("submit",async e=>{
+    e.preventDefault();
+    const f=e.target,m=f.querySelector(".msg"),b=f.querySelector("button:not([type])");
+    m.textContent="";m.className="msg";b.disabled=true;
+    try{await api(path,make?make(f):Object.fromEntries(new FormData(f)));done(m,f)}catch(x){m.textContent=x.message}
+    b.disabled=false;
+  });
+}
+const good=(m,t)=>{m.className="msg good";m.textContent=t};
+// First setup: the hub joins the home Wi-Fi while this page is still open, and tells its address there.
+$("setup").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,m=f.querySelector(".msg"),b=f.querySelector("button"),name=f.ssid.value.trim(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const say=(t,ok)=>{m.textContent=t;m.className=ok?"msg good":"msg"};
+  b.disabled=true;say("");
+  f.ssid.value=name;                       // a phone's keyboard likes to add a space
+  try{await api("setup",Object.fromEntries(new FormData(f)))}catch(x){say(x.message);b.disabled=false;return}
+  const at="http://"+(f.role.value==="camera"?camHost:"rhizome")+".local";
+  say("Joining "+name+". This takes up to 25 seconds...",1);
+  for(let t0=Date.now(),lost=0;;){
+    await wait(1500);
+    let s;
+    try{s=await api("setup");lost=0}catch(x){s=null;if(!lost)lost=Date.now()}
+    if(s&&s.state==="joined")return say("Connected to "+name+". Rejoin that Wi-Fi on this device, then open http://"+s.ip+" or "+at+". Note the address: the hub restarts in a moment.",1);
+    if(s&&s.state==="failed"){say((s.why==="not_found"?"The hub can't find a network named \""+name+"\". Check the name, capitals included, and that it's a 2.4 GHz network.":s.why==="password"?"\""+name+"\" didn't accept the password. Check it, capitals included.":"Could not join "+name+". Check the name and the password, and that it's a 2.4 GHz network.")+" Nothing was saved."+(s.reason?" (Wi-Fi reason "+s.reason+")":""));b.disabled=false;return}
+    // The setup network changes its channel to the home Wi-Fi's, and some devices leave it then.
+    if(lost&&Date.now()-lost>20000||Date.now()-t0>60000)return say("This page lost the hub, which can happen while it joins. Rejoin your home Wi-Fi and open "+at+". If that doesn't open, look for rhizome in your router's device list. If the setup network is still there in a minute, the details were wrong: join it and try again.",1);
+  }
+});
+form("login","login",(m,f)=>{f.reset();start()});
+form("printer","config",(m,f)=>{f.code.value="";good(m,"Saved. Connecting to the printer.");loadCfg()});
+form("wifi","wifi",m=>good(m,"Saved. The hub is restarting."));
+form("password","password",async(m,f)=>{f.reset();await start();good($("login").querySelector(".msg"),"Password changed. Log in with the new one.")},f=>{
+  if(f.new.value!==f.again.value)throw Error("The new password isn't the same twice");return{password:f.password.value,new:f.new.value}});
+form("controls","controls",m=>{good(m,"Saved.");loadCfg()},f=>({enable:f.enable.checked,moves:f.enable.checked&&f.moves.checked}));
+form("camera","camera",m=>{good(m,"Saved.");loadCam()},f=>({resolution:+f.resolution.value,quality:+f.quality.value,fps:+f.fps.value,hmirror:f.hmirror.checked,vflip:f.vflip.checked,open:f.open.checked}));
+form("netcams","cams",m=>{good(m,"Saved.");loadCam()},f=>({net:[...f.querySelectorAll(".net")].map(d=>Object.fromEntries([...d.querySelectorAll("input")].map(e=>[e.dataset.k,e.dataset.k==="pass"?e.value:e.value.trim()])))}));
+let imp=null;                          // the chosen settings file; the hub checks it again
+function impClear(){imp=null;$("impbox").hidden=true;$("restore").reset()}
+function impLines(c){
+  const o=[],p=c.printer,k=c.camera,n=c.network_cameras,on=(t,v)=>{if(typeof v==="boolean")o.push(t+": "+(v?"on":"off"))};
+  if(p)o.push("Printer: "+(p.name||"no name")+" at "+p.ip+", serial "+p.serial);
+  if(k){o.push("Hub camera picture: "+k.resolution+", up to "+k.fps+" fps");on("Single pictures without login",k.pictures_without_login)}
+  if(Array.isArray(n)){const h=n.filter(x=>x&&x.host).map(x=>(x.name||"no name")+" at "+x.host);o.push("Network cameras: "+(h.join(", ")||"none"))}
+  on("Printer controls",c.controls);on("Clock from the internet",c.clock_from_internet);on("Read the print file",c.read_print_file);on("Clean Plate Club",c.plate_camera);
+  return o;
+}
+$("restore").file.onchange=async e=>{
+  const f=e.target.files[0],m=$("restore").querySelector(".msg");m.textContent="";m.className="msg";imp=null;$("impbox").hidden=true;
+  if(!f)return;
+  try{
+    if(f.size>8000)throw 0;
+    const c=JSON.parse(await f.text());if(!c||c.format!=="rhizome-settings")throw 0;
+    const l=$("implist"),x=impLines(c);l.textContent="";
+    for(const t of x){const i=document.createElement("li");i.textContent=t;l.append(i)}
+    imp=c;$("impcode").hidden=!c.printer;$("restore").code.required=!!c.printer;$("restore").code.value="";$("impbox").hidden=false;
+  }catch(x){m.textContent="This isn't a Rhizome settings file"}
+};
+$("export").onclick=async()=>{
+  const m=$("restore").querySelector(".msg");m.textContent="";m.className="msg";
+  try{
+    const t=new Date(),d=new Date(t-t.getTimezoneOffset()*60000).toISOString().slice(0,10),name="rhizome-settings-"+d+".json";
+    saveBlob(new Blob([JSON.stringify(await api("backup"),null,2)+"\n"],{type:"application/json"}),name);
+    good(m,"Saved "+name+" to your browser's downloads.");
+  }catch(x){m.textContent=x.message}
+};
+form("restore","backup",m=>{const p=imp&&imp.printer;impClear();good(m,"Imported."+(p?" Connecting to the printer.":""));loadCfg(true);loadCam()},f=>{
+  if(!imp)throw Error("Choose a settings file first");
+  const {format,schema,printer,camera,network_cameras,controls,clock_from_internet,read_print_file,plate_camera}=imp;
+  return {code:f.code.value,config:{format,schema,printer,camera,network_cameras,controls,clock_from_internet,read_print_file,plate_camera}}});
+async function loadCam(){
+  try{
+    const c=await api("camera"),f=$("camera"),r=f.resolution;r.textContent="";
+    $("d-set-camera").hidden=c.fitted===false;
+    c.resolutions.forEach((n,i)=>r.add(new Option(n,i)));
+    const box=$("netrows");box.textContent="";
+    c.net.forEach((n,i)=>{
+      const d=document.createElement("div");d.className="net";
+      for(const[k,t,m,p]of[["name","Name "+(i+1),19,"Side view"],["host","IP address",21,"192.168.1.60"],["pass","Access token",32,n.has_pass?"saved":"from that board"]]){
+        const l=document.createElement("label"),e=document.createElement("input");l.textContent=t;e.dataset.k=k;e.maxLength=m;e.placeholder=p;if(k==="pass"){e.type="password";e.autocomplete="new-password"}else{e.value=n[k];e.autocomplete="off"}l.append(e);d.append(l)}
+      box.append(d)});
+    for(const k of["resolution","quality","fps"])f[k].value=c[k];
+    for(const k of["hmirror","vflip","open"])f[k].checked=c[k];
+    sum("set-camera",c.resolutions[c.resolution]||"");
+    const nc=c.net.filter(n=>n.host).length;sum("set-netcams",nc?nc+" of 4":"none");
+  }catch(e){}
+}
+async function loadCfg(fill){
+  try{
+    const c=await api("config"),p=$("printer");
+    if(fill){p.ip.value=c.ip;p.serial.value=c.serial;p.name.value=c.name;$("wifi").ssid.value=c.ssid;$("controls").enable.checked=!!c.controls;$("controls").moves.checked=!!c.moves;$("ntp").checked=!!c.ntp;$("files").checked=!!c.files;$("cpc").checked=!!c.plate_camera;sum("set-plate",c.plate_camera?"on":"off");sum("set-update",PAGE);$("token").textContent=c.has_token?"A token is active.":"Off"}
+    p.code.placeholder=c.has_code?"Saved. Needed again for a new address":"";
+    $("cert").textContent=c.certificate||"Not saved yet";
+    sum("set-printer",c.ip||"not set up",!c.ip);sum("set-cert",c.certificate?"saved":"not saved yet");sum("set-controls",c.controls?"on":"off");
+    sum("set-wifi",c.ssid);sum("set-token",c.has_token?"active":"off");sum("set-restore","");sum("set-pw",c.weak_password?"short, change it":"",c.weak_password);
+    const other=c.camera_only?"hub":"camera";$("d-set-role").hidden=!c.fitted&&!c.camera_only;sum("set-role",c.camera_only?"Camera only":"Hub");
+    $("roletxt").textContent=c.camera_only?"Camera only. On the hub, open Settings > Network cameras, and enter "+c.address+" and this board's access token.":"Hub for a printer.";
+    $("rolebtn").textContent=other==="hub"?"Use as a hub and restart":"Use as camera only and restart";$("rolebtn").value=other;if(c.camera_only)$("title").textContent=c.host;
+    if(fill&&!c.ip&&!c.camera_only)$("d-set-printer").open=true;
+  }catch(e){if(e.status===401)start()}
+}
+let findT=0;
+async function findPrinters(){
+  clearTimeout(findT);if(view!=="settings")return;
+  try{
+    const r=await api("discovery"),b=$("found");b.textContent="";
+    if(!r.printers.length)b.textContent="Looking for printers...";
+    else{const d=document.createElement("div");d.className="row";d.style.margin="0";
+      for(const q of r.printers){const n=document.createElement("button");n.type="button";n.textContent="Use "+(q.name||q.serial)+" ("+q.ip+")"+(q.lan_only===false?", LAN Only mode is off: can't be used":"");
+        n.onclick=()=>{const f=$("printer");f.ip.value=q.ip;f.serial.value=q.serial;if(!f.name.value)f.name.value=q.name;f.code.focus()};d.append(n)}
+      b.append(d)}
+  }catch(e){}
+  clearTimeout(findT);findT=setTimeout(findPrinters,4000);
+}
+$("eye").onclick=async()=>{const off=!eyeOff;try{await api("name",{hide:off});eyeDraw(eyeName,off)}catch(e){if(e.status===401)start();else link(e.message,"err")}};
+$("gear").onclick=()=>{if(view==="settings")home();else{impClear();$("restore").querySelector(".msg").textContent="";show("settings");link("");loadCfg(true);loadCam();findPrinters();if(!co)hist()}};
+$("lanset").onclick=()=>{$("gear").onclick();$("d-set-printer").open=true};
+$("q").oninput=drawRaw;
+$("rawbox").ontoggle=()=>{rawAt=0;if($("rawbox").open)tick()};
+// Update: a ticket for the password, then the file. Afterwards wait for the hub and see what it runs.
+$("update").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,m=f.querySelector(".msg"),b=f.querySelector("button"),bar=$("upbar"),file=f.file.files[0];
+  const say=(t,ok)=>{m.className="msg"+(ok?" good":"");m.textContent=t};
+  if(!file)return;
+  b.disabled=true;say("");
+  try{
+    const ask={password:f.password.value,size:file.size};let t0k;
+    try{t0k=await api("update/start",ask)}catch(x){
+      if(x.message!=="A print is running")throw x;
+      if(!confirm("A print is running. Update anyway?\n\nThe print goes on without the hub. For about 20 seconds, or a few minutes if the new version doesn't start, this page can't pause or stop it: use the printer's own screen. The print log goes on after the restart, with a small gap. If the print ends in that time, its result can be wrong in the log."))throw Error("Not updated. The hub still runs "+PAGE+".");
+      t0k=await api("update/start",{...ask,during_print:true})}
+    const{ticket}=t0k;
+    f.password.value="";bar.value=0;bar.hidden=false;say("Sending "+file.name+". Keep this page open.",1);
+    const v=await new Promise((yes,no)=>{const x=new XMLHttpRequest();x.open("POST","/api/update?ticket="+ticket);x.setRequestHeader("Content-Type","application/octet-stream");
+      x.upload.onprogress=p=>{if(p.lengthComputable)bar.value=100*p.loaded/p.total};
+      x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(q){}x.status===200&&j.version?yes(j.version):no(Error(j.error||"The hub refused the file"))};
+      x.onerror=()=>no(Error("The connection broke off. The hub still runs the old version. Is that the right file?"));x.send(file)});
+    bar.hidden=true;f.reset();say("Version "+v+" is installed. The hub is restarting...",1);
+    const t0=Date.now();let s=null;
+    await new Promise(q=>setTimeout(q,5000));
+    while(Date.now()-t0<120000){try{s=await api("session");if(s.version===v||Date.now()-t0>25000)break}catch(q){s=null}await new Promise(q=>setTimeout(q,2000))}
+    if(!s)throw Error("The hub hasn't come back yet. Wait a minute, then reload this page.");
+    const l=s.version===v?"Version "+v+" is running. Log in again.":"The hub is running "+s.version+". The update didn't start properly.";
+    await start();const g=$("login").querySelector(".msg");if(s.version===v)good(g,l);else g.textContent=l;say(l,s.version===v);
+  }catch(x){bar.hidden=true;say(x.message)}
+  b.disabled=false;
+});
+function look(v){$("look").value=v;sum("set-look",v);document.documentElement.className={plain:"",amber:"crt amb"}[v]??"crt";monoDraw()}
+{let v="green";try{v=localStorage.getItem("br.look")||v}catch(e){}look(["green","amber","plain"].includes(v)?v:"green")}
+$("look").onchange=e=>{look(e.target.value);try{localStorage.setItem("br.look",e.target.value)}catch(x){}};
+$("trust").onclick=async()=>{let ip="";try{ip=(await api("config")).ip}catch(e){return}
+  if(confirm("Trust the certificate of the device at "+ip+"? It gets the access code. Check on the printer's own screen that this is its address.")){try{await api("trust",{});loadCfg()}catch(e){alert(e.message)}}};
+$("tokon").onclick=async()=>{try{$("token").textContent=(await api("token",{enable:true})).token+" (shown once, copy it now)";sum("set-token","active")}catch(e){alert(e.message)}};
+$("tokoff").onclick=async()=>{try{await api("token",{enable:false});$("token").textContent="Off";sum("set-token","off")}catch(e){alert(e.message)}};
+$("cpc").onchange=async e=>{const m=$("cpcmsg"),on=e.target.checked;try{await api("clock",{plate_camera:on});sum("set-plate",on?"on":"off");good(m,"Saved.")}catch(x){m.className="msg";m.textContent=x.message}};
+for(const i of["ntp","files"])$(i).onchange=async e=>{const m=$("ntpmsg");try{await api("clock",{[i]:e.target.checked});good(m,"Saved.")}catch(x){m.className="msg";m.textContent=x.message}};
+$("restart").onclick=async()=>{try{await api("restart",{})}catch(e){if(e.status!==401)alert(e.message);return}
+  link("Restarting");clearTimeout(timer);timer=setTimeout(start,6000)};
+$("rolebtn").onclick=async()=>{const cam=$("rolebtn").value==="camera",m=$("rolemsg");
+  if(cam&&!confirm("Use this board only as a camera? It disconnects from the printer and stops the print log."))return;
+  try{await api("role",{camera_only:cam})}catch(x){m.className="msg";m.textContent=x.message;return}
+  good(m,"Saved. The board restarts with another name. If this page doesn't come back, open it by its address.");link("Restarting");clearTimeout(timer);timer=setTimeout(start,6000)};
+$("logout").onclick=async()=>{try{await api("logout",{})}catch(e){}start()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)camStop();else if(["dash","wall","lan"].includes(view))tick()});
+start();
+</script>
+</body>
+</html>

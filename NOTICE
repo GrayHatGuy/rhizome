@@ -1,0 +1,25 @@
+Rhizome
+Copyright 2026 GrayHatGuy
+
+This product contains parts adapted from the CameraWebServer example in arduino-esp32 (https://github.com/espressif/arduino-esp32), Copyright Espressif
+Systems (Shanghai) PTE LTD, in Seeed Studio's variant for the XIAO ESP32S3 Sense. They are in src/camera.cpp,
+src/cam_stream.cpp and src/camera_pins.h (the camera pins of the board). These parts are licensed under the
+Apache License, Version 2.0, see licenses/Apache-2.0.txt.
+
+Seeed Studio, XIAO and Grove are names of Seeed Technology Co., Ltd. Seeed Studio did not make or approve
+this project.
+
+Firmware built from this source also contains these third-party components, which PlatformIO downloads when you
+build. They are third-party parts in the sense of section 14 of the license:
+
+- arduino-esp32 (https://github.com/espressif/arduino-esp32), the Arduino core for the ESP32, under the GNU Lesser
+  General Public License 2.1, see licenses/LGPL-2.1.txt
+- ESP-IDF (https://github.com/espressif/esp-idf), Copyright Espressif Systems (Shanghai) CO LTD, under the Apache
+  License 2.0, with lwIP, FreeRTOS, wpa_supplicant, newlib and others under their own licenses, see
+  licenses/ESP-IDF.txt
+- ArduinoJson (https://github.com/bblanchon/ArduinoJson), Copyright Benoit Blanchon, under the MIT License
+- The English word list of python-mnemonic (https://github.com/trezor/python-mnemonic), Copyright 2013-2016 Pavol
+  Rusnak, under the MIT License, in include/reel_words.h, see licenses/mnemonic-MIT.txt
+- PubSubClient (https://github.com/knolleary/pubsubclient), Copyright Nicholas O'Leary, under the MIT License
+
+See THIRD-PARTY.md for the full list.

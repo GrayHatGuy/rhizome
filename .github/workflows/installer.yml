@@ -1,0 +1,36 @@
+# Builds the firmware and the browser installer, and puts it on GitHub Pages.
+# Started by hand: Actions > Installer > Run workflow. Before the first time: Settings > Pages > Source: GitHub Actions.
+# In a private repository it only builds and checks; the page goes online once the repository is public.
+name: Installer
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: installer
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install platformio==6.2.0
+      - run: python scripts/make_site.py
+      - run: bash test/host/run.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .pio/site
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - id: page
+        uses: actions/deploy-pages@v5

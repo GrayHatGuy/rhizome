@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Install Rhizome, a local hub for Bambu Lab printers, on an ESP32-S3 board from your browser.">
+<title>Install Rhizome</title>
+<link rel="icon" href="icon.svg">
+<style>
+/* Same look as the hub's own page: black, hairline panels, one green strip. */
+:root{color-scheme:dark;--bg:#000;--ink:#cfdad3;--dim:#8a9b91;--line:#2b3a32;--acc:#5fd787;--warn:#ffb35c;
+ --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--mono)}
+header{background:var(--acc);color:#000;padding:10px 16px}
+header p{max-width:720px;margin:0 auto;font-weight:700}
+main{max-width:752px;margin:0 auto;padding:20px 16px 40px}
+#logo{display:block;width:min(280px,70%);margin:8px 0 18px}
+h1{font-size:24px;line-height:1.25;margin:0 0 8px}h2{font-size:16px;margin:32px 0 8px}
+p{margin:0 0 12px}a{color:var(--acc)}.dim{color:var(--dim)}
+fieldset{border:1px solid var(--line);margin:0 0 14px;padding:0}
+label{display:flex;gap:12px;padding:13px 14px;cursor:pointer;align-items:flex-start}
+fieldset label+label{border-top:1px solid var(--line)}
+input{accent-color:var(--acc);width:20px;height:20px;flex:none;margin:2px 0 0}
+label b{display:block}label:has(:checked) b{color:var(--acc)}
+.box{border:1px solid var(--line);margin:0 0 16px}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 22px;border:1px solid var(--acc);background:var(--acc);color:#000;cursor:pointer}
+button:disabled{background:none;color:var(--dim);border-color:var(--line);cursor:not-allowed}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.warn{border:1px solid var(--warn);color:var(--warn);padding:12px 14px}
+ol,ul{margin:0 0 12px;padding-left:24px}li{margin:0 0 6px}
+code{color:var(--acc);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:14px}
+esp-web-install-button{--esp-tools-button-color:var(--acc);--esp-tools-button-text-color:#000}
+</style>
+</head>
+<body>
+<header><p>rhizome:~/ install</p></header>
+<main>
+  <img id="logo" src="logo.svg" alt="Rhizome: the Chinese characters for bamboo root, drawn as bamboo, on a root with the name growing from it">
+  <h1>Install Rhizome @VERSION@</h1>
+  <p>A local hub for your own Bambu Lab printer. Plug the board into this computer and install it from here.</p>
+  <p class="warn" id="nope" hidden>This browser can't reach a USB port. Use Chrome, Edge or Firefox (151 or newer) on a computer. Phones and tablets aren't supported, and Safari can't do it.</p>
+
+  <h2 id="which">1. Which board is it?</h2>
+  <fieldset aria-labelledby="which">
+    <label><input type="radio" name="board" value="xiao_s3" checked><span><b>Seeed XIAO ESP32S3 or XIAO ESP32S3 Sense</b><span class="dim">Finds what is fitted by itself: a Sense's camera and microSD card, and a 0.96 inch SSD1306 OLED on D4 (SDA) and D5 (SCL).</span></span></label>
+    <label><input type="radio" name="board" value="s3_8mb"><span><b>Another ESP32-S3 board with 8 MB PSRAM or more</b><span class="dim">Its module's name ends in N8R8, N16R8 or N16R16. No camera, card or screen in this file. For a card module or a screen on your own pins, build it yourself.</span></span></label>
+    <label><input type="radio" name="board" value="tdisplay_s3"><span><b>LilyGO T-Display-S3</b><span class="dim">Shows the hub's status on its screen, and the setup password when it is new.</span></span></label>
+  </fieldset>
+  <p class="dim">Boards with R2 or no R in the module's name don't have enough memory. Attach the Wi-Fi antenna first if your board has a connector for one.</p>
+
+  <h2>2. Read and accept</h2>
+  <div class="box"><label><input type="checkbox" id="agree"><span>I have read the <a href="@SOURCE@/LICENSE.md">license</a> and the <a href="@SOURCE@/DISCLAIMER.md">disclaimer</a>, and I accept them. I use Rhizome at my own risk, for personal or educational purposes only, with my own printer on my own network in LAN Only mode.</span></label></div>
+
+  <h2>3. Install</h2>
+  <button id="wait" disabled>Install Rhizome</button>
+  <esp-web-install-button id="install" manifest="manifest-xiao_s3.json" hidden><button slot="activate">Install Rhizome</button><span slot="unsupported"></span><span slot="not-allowed">This page must be opened over https.</span></esp-web-install-button>
+  <p class="dim" style="margin-top:12px">Choose the board's port in the list. For a new board, let it erase everything. To keep the settings of a board that already runs Rhizome, don't erase.</p>
+  <p class="dim">No port, or it doesn't connect? Unplug the board, hold its BOOT button, plug it in again, then let go. Use a USB cable that carries data.</p>
+
+  <h2>4. Set it up</h2>
+  <ol>
+    <li>Press the board's RESET button, or unplug it and plug it in again.</li>
+    <li>Press Install Rhizome once more, choose the port, and open <b>Logs &amp; Console</b>. Within half a minute it shows the setup network's name and password. A T-Display-S3 has them on its screen, so you can skip this step.</li>
+    <li>Join that network and open <code>http://192.168.4.1</code>. Enter your Wi-Fi details and choose a password for the hub. The page then shows the hub's address on your Wi-Fi.</li>
+    <li>Back on your own Wi-Fi, open that address or <code>http://rhizome.local</code>, pick your printer under Settings and enter its access code. If you missed the address, it is in Logs &amp; Console and in your router's device list under <code>rhizome</code>.</li>
+  </ol>
+
+  <h2>Updating a hub that already runs</h2>
+  <p>No cable needed. Download the file for your board, then choose it on the hub's page under Settings, Update.</p>
+  <ul>
+    <li><a href="xiao_s3/firmware.bin" download="rhizome-@VERSION@-xiao_s3.bin">XIAO ESP32S3, version @VERSION@</a></li>
+    <li><a href="s3_8mb/firmware.bin" download="rhizome-@VERSION@-s3_8mb.bin">Other ESP32-S3 boards, version @VERSION@</a></li>
+    <li><a href="tdisplay_s3/firmware.bin" download="rhizome-@VERSION@-tdisplay_s3.bin">T-Display-S3, version @VERSION@</a></li>
+  </ul>
+
+  <h2>About these files</h2>
+  <p>GitHub builds them from <a href="@SOURCE@">exactly this source</a>. Bambu Lab's error descriptions aren't in them, so the hub explains only common errors and shows the number for the rest. To have them all, <a href="@SOURCE@/README.md#error-descriptions">build it yourself</a>.</p>
+  <p>They contain parts by others, among them the Arduino core for the ESP32 (LGPL-2.1). See the <a href="licenses/">list with their licenses</a>. You may change those parts and build again from the source.</p>
+  <footer class="dim"><p>Copyright 2026 GrayHatGuy. Not affiliated with Bambu Lab, Espressif or Seeed Studio. This page installs with <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a> and sends nothing from your board anywhere.</p></footer>
+</main>
+<script type="module" src="esp-web-tools/install-button.js"></script>
+<script>
+const $=i=>document.getElementById(i),ok="serial" in navigator;
+function show(){
+  const go=ok&&$("agree").checked;$("install").hidden=!go;$("wait").hidden=go;
+  $("install").setAttribute("manifest","manifest-"+document.querySelector("[name=board]:checked").value+".json");
+}
+$("nope").hidden=ok;$("agree").disabled=!ok;
+document.addEventListener("change",show);show();
+</script>
+</body>
+</html>
