@@ -21,6 +21,9 @@ What was tested, and what wasn't, is in [VV.md](VV.md).
 a local network, and any printer must be in LAN Only mode. The source is available, but this is not an "open source" license
 in the usual sense. See [LICENSE.md](LICENSE.md).
 
+**Commercial use?** Licenses are for sale. Open an [issue](https://github.com/GrayHatGuy/rhizome/issues/new) with the title "Commercial license",
+without private details, because issues are public.
+
 ![Printing Rhizome's own camera parts, in the green terminal look: the progress, the printer's camera with a small 3D view of the plate, and the controls. The printer's name is painted over](docs/dashboard-print.png)
 
 A new hub looks like this, with the video in full color until you pick the green picture. Settings > Look also has amber and
