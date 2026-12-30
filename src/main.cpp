@@ -130,6 +130,11 @@ static void printHelp() {
   if (!apOn) return;
   Settings s = settingsGet();
   char t[240];
+  if (join.state == JOIN_DONE) {                     // the setup network stays a little longer, for the page to show the address
+    snprintf(t, sizeof(t), "\nJoined your Wi-Fi. The hub restarts by itself within 90 seconds. Then open http://%s", join.ip);
+    say(t);
+    return;
+  }
   if (s.hasAdmin) {                                  // not a new hub: say so, or it looks as if the settings were lost
     snprintf(t, sizeof(t), "\nNot on your Wi-Fi: %s (reason %d, %d tries). The settings are still here, and it goes on trying.", core::wifiReason(wifiLast), (int)wifiLast, rejoin.tries);
     say(t);

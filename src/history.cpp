@@ -135,7 +135,7 @@ static bool cardLook() {
   if (d != 0xFF) {
     ff_disk_initialize(d);
     const sdcard_type_t type = sdcard_type(d);
-    if (type == CARD_NONE || type == CARD_UNKNOWN) strcpy(t, "No card answers. Push it in all the way, and press the camera and card board firmly onto the other one");
+    if (type == CARD_NONE || type == CARD_UNKNOWN) strcpy(t, "No card answers. The hub works without one. If there is one, push it in all the way, and press the board with the slot on firmly");
     else {
       const unsigned gb10 = (uint64_t)sdcard_num_sectors(d) * 512 / 100000000;
       uint32_t start = 0;
@@ -511,23 +511,23 @@ static bool formatCard() {
   }
   countAgain = false;
   SPI.begin(PIN_SCK, PIN_MISO, PIN_MOSI, PIN_CS);
-  uint8_t* zero = (uint8_t*)calloc(1, 512);
-  const uint8_t d = zero ? sdcard_init(PIN_CS, &SPI, 4000000) : 0xFF;
+  uint8_t* s = (uint8_t*)malloc(512);
   bool ok = false;
-  if (d != 0xFF) {
+  for (int mhz : {20, 4}) {                                // some cards can't keep up in this simple mode
+    const uint8_t d = s && !ok ? sdcard_init(PIN_CS, &SPI, mhz * 1000000) : 0xFF;
+    if (d == 0xFF) break;
     ff_disk_initialize(d);
     const sdcard_type_t type = sdcard_type(d);
-    // Without its first sector no old format is left, and the library makes a new one. A GPT table has a copy at the end.
-    ok = type != CARD_NONE && type != CARD_UNKNOWN && sd_write_raw(d, zero, 0) && sd_write_raw(d, zero, 1);
-    if (ok) sd_write_raw(d, zero, sdcard_num_sectors(d) - 1);
+    const uint32_t n = sdcard_num_sectors(d);
+    if (type != CARD_NONE && type != CARD_UNKNOWN && n >= cardfmt::PART_LEAST) {
+      // First nothing is left of an old format. A GPT table has a copy at the end.
+      memset(s, 0, 512);
+      ok = sd_write_raw(d, s, 0) && sd_write_raw(d, s, 1) && sd_write_raw(d, s, n - 1);
+      ok = ok && cardfmt::partition(s, n, esp_random()) && sd_write_raw(d, s, 0) && cardMakeFat(d, n);
+    }
     sdcard_uninit(d);
   }
-  free(zero);
-  if (ok) {
-    ok = SD.begin(PIN_CS, SPI, 20000000, "/sd", 4, true);
-    if (!ok) { SD.end(); ok = SD.begin(PIN_CS, SPI, 4000000, "/sd", 4, true); }
-    if (!ok) SD.end();
-  }
+  free(s);
   return ok && mountCard();
 }
 

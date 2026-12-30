@@ -38,7 +38,7 @@ Built. To try: an SH1106 OLED.
 
 1.7.0 is the first public version. In it: the current ESP-IDF, a count for every reel, signed updates, a better plate check and moving the
 axes. The rest is too much for one version, and the parts don't need each other. So each comes out by itself
-when it is ready, as 1.7.1, 1.7.2 and so on, about in this order. Printing from the hub comes last: it moves the
+when it is ready, as 1.7.2, 1.7.3 and so on, about in this order. 1.7.1 has only fixes. Printing from the hub comes last: it moves the
 printer and writes to its card.
 
 ### A current ESP-IDF: done in 1.7.0

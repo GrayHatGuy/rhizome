@@ -498,8 +498,8 @@ html.crt.amb{--bg:#0a0500;--ink:#ffb83a;--dim:#d08a1c;--line:#6b450a;--field:#14
       <p class="msg" role="alert"></p>
     </form></div></details>
     <details class="card" id="d-set-update"><summary><b>Update</b><span class="sum" id="s-set-update"></span></summary><div class="in"><form id="update">
-      <p class="dim">Installs a new version from a file on this device, over Wi-Fi. After building in VS Code it is <code id="binpath"></code>. Use a file built for this board. The hub never looks for updates itself.</p>
-      <p class="dim" id="upsig" hidden>This hub only installs files signed by Rhizome. Anything else goes on by cable.</p>
+      <p class="dim">Installs a new version from a file on this device, over Wi-Fi. Use the file for this board: <code id="binpath"></code>. The hub never looks for updates itself.</p>
+      <p class="dim" id="upsig" hidden>This hub only installs files signed by Rhizome, from the <a href="https://github.com/GrayHatGuy/rhizome/releases/latest" target="_blank" rel="noopener">release page</a>. Anything else goes on by cable.</p>
       <label>Firmware file<input name="file" type="file" accept=".bin,application/octet-stream" required></label>
       <label>Hub password<input name="password" type="password" required maxlength="64" autocomplete="current-password"></label>
       <button class="main">Install and restart</button>
@@ -542,7 +542,7 @@ html.crt.amb{--bg:#0a0500;--ink:#ffb83a;--dim:#d08a1c;--line:#6b450a;--field:#14
 </main>
 <script>
 "use strict";
-const PAGE="1.7.0";                    // must match include/version.h (checked by test/host/run.sh)
+const PAGE="1.7.1";                    // must match include/version.h (checked by test/host/run.sh)
 const $=id=>document.getElementById(id);
 let co=false;                           // this board is only a camera, without a printer
 let view="",timer=0,raw={},seen={},rawAt=0;
@@ -748,7 +748,7 @@ function draw(d){
   // The hub was updated but this is the old page: fetch the new one, once.
   if(h.version&&h.version!==PAGE&&!location.search.includes("v="+h.version)){location.replace("/?v="+h.version);return}
   eyeDraw(d.name||p.model||"hub",!!d.name_hidden);
-  $("upsig").hidden=!h.signed;$("d-hist").hidden=$("d-set-card").hidden=h.slot===false;$("binpath").textContent=".pio/build/hub_"+(h.board||"xiao_s3")+"/firmware.bin";
+  $("upsig").hidden=!h.signed;$("d-hist").hidden=$("d-set-card").hidden=h.slot===false;$("binpath").textContent=h.signed?"rhizome-…-"+(h.board||"xiao_s3")+"-signed.bin":".pio/build/hub_"+(h.board||"xiao_s3")+"/firmware.bin, after building in VS Code";
   if(l.state==="lan_off"&&view!=="lan")show("lan");
   if(l.state!=="lan_off"&&view==="lan")show("dash");
   link((LINKS[l.state]||l.state)+(on&&l.data_age_s>15?", last data "+l.data_age_s+" s ago":""),on?"ok":l.state==="connecting"?"wait":"err");

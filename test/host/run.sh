@@ -27,6 +27,7 @@ g++ -std=gnu++11 -Wall -Wextra -g -fsanitize=address,undefined -Iinclude -I"$AJ"
 "$out"
 g++ -std=gnu++11 -Wall -Wextra -g -fsanitize=address,undefined -Iinclude test/host/test_print_file.cpp -o "$out" -lz
 tmp="$(mktemp -d)"
+python3 test/host/test_merge_cards.py
 python3 test/host/make_samples.py "$tmp"
 "$out" "$tmp"/*.3mf
 g++ -std=gnu++11 -Wall -Wextra -Wno-unused-parameter -g -fsanitize=address,undefined -Itest/host/fake -Iinclude -Isrc -I"$AJ" test/host/test_card.cpp -o "$out" -lz

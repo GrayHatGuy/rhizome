@@ -14,7 +14,7 @@ for the time (pool.ntp.org), and it can be turned off.
 
 **Status:** tested on one XIAO ESP32S3 Sense with one A1 mini (firmware 01.09), white and grey PLA. Other printers
 are untested. A plain XIAO ESP32S3 was set up once with 1.7.0, from the browser installer, and connected to the same printer. A LilyGO
-T-Display-S3 and an ESP32-S3 dev kit (16 MB flash) ran an earlier version, 1.5, without a printer. 1.7.0 hasn't been tried on them.
+T-Display-S3 and an ESP32-S3 dev kit (16 MB flash) ran an earlier version, 1.5, without a printer. 1.7 hasn't been tried on them.
 What was tested, and what wasn't, is in [VV.md](VV.md).
 
 **License:** free for personal and educational use. No commercial use, no military or law enforcement use, and only on
@@ -130,7 +130,7 @@ You need one of these boards, with its Wi-Fi antenna attached if it has a connec
 | Other ESP32-S3 with at least 8 MB PSRAM and 8 MB flash (N8R8, N16R8, N16R16) | `hub_s3_8mb` | No camera. Card off, can be turned on |
 | LilyGO T-Display-S3 | `hub_tdisplay_s3` | No camera, no card. Status on its screen |
 
-There is a ready-made file for each of the three. 1.7.0 has run on the XIAO, plain and Sense. The other two boards ran 1.5. For other pins or parts, a card
+There is a ready-made file for each of the three. 1.7 has run on the XIAO, plain and Sense. The other two boards ran 1.5. For other pins or parts, a card
 module or a screen on a dev kit for one, build it yourself: `platformio.ini` explains every flag and has examples.
 A picker that sets this up without building is planned, see [ROADMAP.md](ROADMAP.md).
 
@@ -259,7 +259,7 @@ a camera only:
 3. On that board, open Settings > Access token and create one
 4. On the hub, open Settings > Network cameras and enter the address and the token, up to 4 cameras
 
-This is new and hasn't been tried with real boards yet (C5, C6 and C8 in [VV.md](VV.md)). The hub finding
+This has been tried with one such camera. Several at once haven't been tried (C6 in [VV.md](VV.md)). The hub finding
 such cameras by itself is planned.
 
 ### Case and mount (beta)
@@ -283,6 +283,7 @@ the first plate. Free and source-available, under
 Put a microSD card in the XIAO ESP32S3 Sense, with the power off. If the page says that the card can't be used, let the hub format it:
 Settings, microSD card, Format card. That erases everything on it. The hub needs FAT32 with an MBR partition table, and Windows often
 makes a GPT one. That looks fine on a PC and in the printer, but the hub can't read it.
+A card that 1.7.0 formatted gets no drive letter in Windows. It is fine: add one in Disk Management, with a right click on its partition and Change Drive Letter and Paths.
 On a board without a slot you can wire up a card module (SPI). Set its pins in `platformio.ini`, and `HUB_SD=1` if it
 isn't a XIAO.
 
@@ -318,6 +319,19 @@ where you reset the counter. Every reel has a counter of its own, and a running 
 Prints without a slicer weight aren't counted, and a print that failed before its first layer counts as nothing.
 
 Data is written once a minute, so a power cut loses at most the last minute.
+
+### Two cards into one log
+
+Did two hubs watch the same printer, or was the card swapped? `scripts/merge_cards.py` puts two print logs together. Copy the `rhizome`
+folder of each card to your PC, then:
+
+```
+python scripts/merge_cards.py KEEP ADD OUT
+```
+
+`KEEP` is the copy whose reels and reel words stay, `ADD` the other one, and `OUT` a new folder for the result. Prints that both have count
+once. It only reads the two copies, and writes a report of what it added. With no print running and the hub unplugged, rename the `rhizome` folder on the card and
+copy the result there as `rhizome`. Keep the old folder until the page looks right. It needs Python 3.8 or later.
 
 ## Security
 

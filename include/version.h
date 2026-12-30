@@ -1,2 +1,2 @@
 #pragma once
-#define BR_VERSION "1.7.0"
+#define BR_VERSION "1.7.1"

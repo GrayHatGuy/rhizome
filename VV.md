@@ -36,8 +36,8 @@ Add the version and date to every result. Repeat a test when its code changes.
 | C2 | Printer's camera on the dashboard | New picture every few seconds for 10 min | Pass, 0.4.0, 2026-12-22 |
 | C3 | Cameras page: snapshots | Hub about every 10 s, printer about every 20 s | Pass, 0.11.1, 2026-12-24 (pictures refresh; seconds not timed). The page was removed in 1.6.11, see C10 |
 | C4 | Cameras page: live view | Each camera plays when selected; Back returns to all | Pass, 0.7.4, 2026-12-23. The page was removed in 1.6.11, see C10 |
-| C5 | Network camera: a second Sense with Rhizome, set up as "Camera only" | Appears on the page and plays live | Open |
-| C8 | Network camera with an access token: right, wrong, changed on the camera | Right: picture. Wrong: the page says that it wants its token | Open |
+| C5 | Network camera: a second Sense with Rhizome, set up as "Camera only" | Appears on the page and plays live | Pass, 1.7.0, 2026-12-29: a second Sense, switched from hub to "Camera only" in its settings and added on the hub with its address and token. Reported by the owner as working |
+| C8 | Network camera with an access token: right, wrong, changed on the camera | Right: picture. Wrong: the page says that it wants its token | Right token: Pass, 1.7.0, 2026-12-29. Wrong or changed token: Open |
 | C6 | Four network cameras for 1 h | Lowest free memory stays above 60 KB | Open |
 | C7 | A small display that can't log in, reading `/capture` | Picture shown | Open |
 | C8 | Idle printer: dashboard shows snapshots; Live video works and ends after 5 min; live again when a print starts | As described | Goes live when a print starts: Pass, 0.7.4, 2026-12-23. Live video button and its 5 min limit: Pass, 0.11.1, 2026-12-24 |
@@ -95,6 +95,7 @@ Do D5 to D10 on throwaway prints, and only switch the mode while the printer is 
 | L13 | Popup when a print ends, with and without a preview | Opens once on a computer and a phone; "Not yet" leaves the banner, "Plate is clean" clears both | Without a preview, computer: Pass, 0.9.6, 2026-12-23. "Not yet", also after a reload, and "Plate is clean": Pass, 0.10.0, same day. With a preview, computer and phone: Pass, 0.11.1, 2026-12-24. Opens again after a reload until the plate is marked clean |
 | L14 | "Ready to print" lamp | Orange "Not ready" after a print; green after "Plate is clean"; gone while printing; "Check the plate" after a hub restart | Pass, 0.11.1, 2026-12-24 (after a stopped print) |
 | L15 | "Last print" line on the preview | Right time and result about 15 s after a print ends; calibrations are not counted | Pass, 0.11.1, 2026-12-24 (a finished and a stopped print; a calibration is not tried) |
+| L16 | Format card on the hub, then put the card in a Windows PC | It shows up with a drive letter by itself | Fail, 1.7.0, 2026-12-29: no letter, and it lost the one added by hand when it was taken out. The card opened after adding a letter. Pass, 1.7.1-dev.1, 2026-12-29, with the new layout |
 
 ## New in 1.2
 

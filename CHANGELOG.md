@@ -2,6 +2,16 @@
 
 1.7.0 is the first version that was published. The ones before it were test builds.
 
+## 1.7.1
+
+- Format card lays the card out the way cards are sold. A card formatted by 1.7.0 works in the hub, but Windows gave it no drive letter, so it
+  didn't show up in File Explorer. Such a card is fine: add a letter in Disk Management, or format it again with this version,
+  which erases it.
+- New: `scripts/merge_cards.py` puts the print logs of two cards together, see "Two cards into one log" in the README.
+- Settings, Update names the signed file from the release page. It still named the unsigned one from a build, which a hub refuses.
+- Fixed: for up to 90 seconds after joining your Wi-Fi, a new hub's serial log said "Not on your Wi-Fi".
+- Without a card, the text no longer sounds as if one was needed.
+
 ## 1.7.0 (first public release)
 
 - A count for every reel. When you start a new reel of a filament that is in use, the one before can go on the shelf, with its word

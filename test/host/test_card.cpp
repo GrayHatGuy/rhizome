@@ -11,6 +11,10 @@ FakeEsp ESP;
 FakeSpi SPI;
 Card sdCard;
 FakeSd SD;
+#include <sd_diskio.h>
+RawCard rawCard;
+uint8_t sdcard_init(uint8_t, SPIClass*, int) { rawCard.inits++; return 0; }
+sdcard_type_t sdcard_type(uint8_t) { return rawCard.sectors ? 1 : 0; }
 std::vector<std::function<void()>> fakeTasks;
 #include <sys/time.h>
 #include <ArduinoJson.h>
@@ -28,6 +32,8 @@ std::vector<std::function<void()>> fakeTasks;
 #include <sstream>
 
 static hist::Metrics M;
+static int fatMade = 0; static bool fatWorks = true;
+bool cardMakeFat(uint8_t, uint32_t) { fatMade++; return fatWorks; }
 bool printerActive() { return !strcmp(M.state, "RUNNING"); }
 void printerMetrics(hist::Metrics& m) { m = M; }
 bool printerOnline() { return true; }
@@ -106,6 +112,36 @@ static string slurp(const char* p) { std::ifstream f(p, std::ios::binary); std::
 
 int main(int, char** v) {
   fakeMs = 5000;
+  // Formatting: the partition table, nothing left of an old GPT table, and what happens with a card that fails.
+  for (uint32_t n : {131072u, 3862528u, 15622144u, 60440576u, 249995264u, 4000000000u}) {
+    uint8_t s[512]; uint32_t start = 0;
+    CHECK(cardfmt::partition(s, n, 0x12345678));
+    auto u = [&](int o) { return s[o] | s[o + 1] << 8 | s[o + 2] << 16 | (uint32_t)s[o + 3] << 24; };
+    CHECK(cardfmt::first(s, start) == cardfmt::OTHER && start == 8192 && u(440) == 0x12345678 && s[450] == 0x0C && s[446] == 0);
+    CHECK(u(454) == 8192 && u(458) % 2048 == 0 && u(454) + u(458) + 2048 <= n && u(454) + u(458) + 4096 > n);
+    for (int i = 462; i < 510; i++) CHECK(s[i] == 0);
+    CHECK(s[447] == 130 && s[448] == 3 && s[449] == 0);          // sector 8192 with 255 heads and 63 sectors
+    if (n > 1024u * 255 * 63 + 4096) CHECK(s[451] == 0xFE && s[452] == 0xFF && s[453] == 0xFF);
+    CHECK(cardfmt::partition(s, n, 0) && u(440) == 1);
+  }
+  { uint8_t s[512]; CHECK(!cardfmt::partition(s, 131071, 1) && !cardfmt::partition(s, 0, 1)); }
+  {
+    fresh(); rawCard = RawCard(); rawCard.sectors = 60440576; fatMade = 0;
+    for (uint32_t k : {0u, 1u, 60440575u}) rawCard.s[k] = string(512, 'x');
+    { Lock c(card); CHECK(formatCard()); }
+    CHECK(mounted && fatMade == 1 && rawCard.inits == 1 && rawCard.s.size() == 3);
+    CHECK(rawCard.s[1] == string(512, '\0') && rawCard.s[60440575] == string(512, '\0') && (uint8_t)rawCard.s[0][510] == 0x55);
+    for (int k = 0; k < 4; k++) {                                // one write fails: the second, slower try does it all again
+      fresh(); rawCard = RawCard(); rawCard.sectors = 60440576; rawCard.failAt = k; fatMade = 0;
+      { Lock c(card); CHECK(formatCard()); }
+      CHECK(rawCard.inits == 2 && fatMade == 1 && mounted);
+    }
+    fresh(); rawCard = RawCard(); rawCard.sectors = 60440576; fatWorks = false; fatMade = 0;
+    { Lock c(card); CHECK(!formatCard()); }
+    CHECK(!mounted && fatMade == 2); fatWorks = true;
+    for (uint32_t n : {0u, 100000u}) { fresh(); rawCard = RawCard(); rawCard.sectors = n; fatMade = 0; { Lock c(card); CHECK(!formatCard()); } CHECK(!mounted && !fatMade && rawCard.s.empty()); }
+    fresh();
+  }
   // Power lost at any step of a correction: no row is ever lost.
   for (int k = 0;; k++) {
     fresh(log(50)); sdCard.ops = 0; sdCard.dieAt = k;

@@ -92,6 +92,7 @@ void historyBegin();
 void historyEvent(const char* text);       // adds to events.csv; safe from any task
 void historyStatus(JsonObject out);
 const char* historyFormat();       // erases the microSD card and formats it; null or the problem
+bool cardMakeFat(uint8_t drive, uint32_t sectors);   // card_format.cpp: only for historyFormat()
 namespace fil { struct Spool; struct Edit; }
 const char* historyFilamentReset(const fil::Spool* which, float startGrams = 0, float size = 0);   // null = all; these return null or the problem
 const char* historyFilamentStart(const fil::Spool& which, float grams, float size);   // on the spool when its counter started, and on a full one; 0 = not known
