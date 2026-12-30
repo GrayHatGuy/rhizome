@@ -13,8 +13,9 @@ for the time (pool.ntp.org), and it can be turned off.
 > affiliated with Bambu Lab, and without any warranty. Read the [disclaimer](DISCLAIMER.md) first.
 
 **Status:** tested on one XIAO ESP32S3 Sense with one A1 mini (firmware 01.09), white and grey PLA. Other printers
-are untested. A LilyGO T-Display-S3 and an ESP32-S3 dev kit (16 MB flash) ran an earlier version, 1.5, without a printer. 1.7.0
-hasn't been tried on them, and a plain XIAO not at all. What was tested, and what wasn't, is in [VV.md](VV.md).
+are untested. A plain XIAO ESP32S3 was set up once with 1.7.0, from the browser installer, and connected to the same printer. A LilyGO
+T-Display-S3 and an ESP32-S3 dev kit (16 MB flash) ran an earlier version, 1.5, without a printer. 1.7.0 hasn't been tried on them.
+What was tested, and what wasn't, is in [VV.md](VV.md).
 
 **License:** free for personal and educational use. No commercial use, no military or law enforcement use, and only on
 a local network, and any printer must be in LAN Only mode. The source is available, but this is not an "open source" license
@@ -126,7 +127,7 @@ You need one of these boards, with its Wi-Fi antenna attached if it has a connec
 | Other ESP32-S3 with at least 8 MB PSRAM and 8 MB flash (N8R8, N16R8, N16R16) | `hub_s3_8mb` | No camera. Card off, can be turned on |
 | LilyGO T-Display-S3 | `hub_tdisplay_s3` | No camera, no card. Status on its screen |
 
-There is a ready-made file for each of the three. 1.7.0 has run on the XIAO Sense, the other two ran 1.5. For other pins or parts, a card
+There is a ready-made file for each of the three. 1.7.0 has run on the XIAO, plain and Sense. The other two boards ran 1.5. For other pins or parts, a card
 module or a screen on a dev kit for one, build it yourself: `platformio.ini` explains every flag and has examples.
 A picker that sets this up without building is planned, see [ROADMAP.md](ROADMAP.md).
 

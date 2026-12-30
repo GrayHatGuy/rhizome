@@ -23,8 +23,8 @@ Filament type and colour in the print log, which can be corrected, and counters 
 
 ## 1.4, done 2026-12-25
 
-Boards without a camera or a card, and a build for other ESP32-S3 boards with 8 MB PSRAM. Still to do: try it on real
-ones: a plain XIAO, a T-Display-S3 and a dev kit.
+Boards without a camera or a card, and a build for other ESP32-S3 boards with 8 MB PSRAM. A plain XIAO runs 1.7.0.
+Still to do: try the current version on a T-Display-S3 and a dev kit.
 
 ## 1.6, done: a status screen, and boards that are only a camera
 
